@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "sun_bhanot_creutz_spinodal_lsi",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

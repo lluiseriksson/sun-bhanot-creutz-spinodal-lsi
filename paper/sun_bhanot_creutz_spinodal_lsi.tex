@@ -1,0 +1,953 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+\setlength{\emergencystretch}{2em}
+\newcommand{\lthm}[1]{{\footnotesize\nolinkurl{#1}}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Spinodal Universality Dichotomy and Sharp 8-Dimensional Spectral-Gap vs. Log-Sobolev Separation for Higher-Rank SU(N) Bhanot-Creutz Lattice Yang-Mills Plaquette Measures},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Ent}{\mathrm{Ent}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\Hess}{\mathrm{Hess}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\dist}{\mathrm{dist}}
+
+\title{\textbf{Spinodal Universality Dichotomy and Sharp 8-Dimensional Spectral-Gap vs.\ Log-Sobolev Separation for Higher-Rank $\mathrm{SU}(N)$ Bhanot--Creutz Lattice Yang--Mills Plaquette Measures}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the higher-rank spinodal universality classification and sharp dynamical functional-inequality scaling for the mixed fundamental--adjoint (Bhanot--Creutz) $\SU(N)$ single-plaquette Gibbs measure $\dd\mu_{\beta_F, \beta_A}^{(N)}(g) \propto \exp(\beta_F \operatorname{Re}\Tr(g) + \beta_A |\Tr(g)|^2)\dd\mathrm{Haar}_{\SU(N)}(g)$ ($N \ge 2$), together with its $L^2$-plaquette axial-gauge product measure and unconditional volume-uniform lower bounds on 2D open lattice boxes $\Lambda_L = \{0, \dots, L\}^2$:
+\begin{enumerate}
+  \item \textbf{All-$N$ Critical-Point Theorem, Local $A_3$/$A_2$ Center-Sector Dichotomy, and Sharp $N \le 3$ Unimodality Threshold:} For every $N \ge 2$, every critical point of $V_{\beta_F, \beta_A}^{(N)}(g) = -\beta_F\operatorname{Re}\Tr(g) - \beta_A|\Tr(g)|^2$ either satisfies $2\beta_A\Tr(g) + \beta_F = 0$ (global extremum by exact square completion when $\beta_A \neq 0$) or has at most two distinct eigenvalues. At each center element $\zeta_k I = e^{2\pi i k/N} I$, the Killing-metric Hessian is isotropic, $\Hess_K V(\zeta_k I) = (2N\beta_A + \beta_F\cos\frac{2\pi k}{N}) g_K$, giving exact center-spinodal lines $\beta_F / \beta_A = \alpha_c(N, k) := -\frac{2N}{\cos(2\pi k/N)}$ ($\cos\frac{2\pi k}{N} < 0$). Along every real-antipode line ($-I$ for even $N \ge 2$, $\beta_F = 2N\beta_A$), the $\Tr(H^3)$ term vanishes and the $\Tr(H^4)$ term cancels identically across all $N$, leaving the isotropic quartic $-\frac{\beta_A}{4}(\Tr H^2)^2$ (local $A_3$ class, giving radial-bump lower bounds $C_{\mathrm{P}} \ge c_1(N)\beta_A^{-1/2}$ and $C_{\mathrm{LS}} \ge c_2(N)\beta_A^{+1/2}$). Along every complex center line ($\sin\frac{2\pi k}{N} \neq 0$, first occurring in $\SU(3)$ at $\beta_F = 12\beta_A$), the cubic term $\frac{N}{3}\tan(\frac{2\pi k}{N})\beta_A\Tr(H^3)$ survives (local $A_2$ class, shifting the local bump lower bounds to $C_{\mathrm{P}} \ge c_1(N, k)\beta_A^{-2/3}$ and $C_{\mathrm{LS}} \ge c_2(N, k)\beta_A^{+1/3}$). Crucially, we prove a sharp rank threshold: for every $N \ge 4$, $\cos\frac{2\pi}{N} \ge 0$ forces the adjacent center elements $\zeta_1 I, \zeta_{N-1} I$ to remain strict metastable local minima throughout $\beta_F, \beta_A > 0$, making $C_{\mathrm{P}}, C_{\mathrm{LS}}$ grow exponentially along every first-quadrant ray (so the polynomial bump lower bounds are strictly non-sharp for $N \ge 4$); \emph{only} $N = 2$ ($\SU(2)$, $A_3$ quartic) and $N = 3$ ($\SU(3)$, $A_2$ cubic) admit a strictly unimodal spinodal critical line where the local center-sector exponents are sharp globally.
+  \item \textbf{Universal Compact-Manifold Defective-LSI-to-Rothaus and Zero-Cross-Term Lyapunov Bounds:} On every $\SU(N)$ ($N \ge 2$), an elementary Haar-entropy identity and Rothaus's lemma yield $C_{\mathrm{LS}}(\mu_V) \le \frac{2}{N} + \bigl(1 + \frac{1}{2}\osc(V) + \frac{1}{N}\max(\Delta_K V - \frac{1}{2}|\nabla_K V|^2)\bigr) C_{\mathrm{P}}(\mu_V)$, while the zero-cross-term Lyapunov identity for $W = \exp(\frac{1}{2}V - \psi)$, $\mathcal{L} W / W = \frac{1}{4}|\nabla_K V|^2 - \frac{1}{2}\Delta_K V + \Delta_K\psi - |\nabla_K\psi|^2$, bounds $C_{\mathrm{P}}(\mu_V)$ directly from a single local convex basin.
+  \item \textbf{Complete Sharp Two-Sided 8-Dimensional $\SU(3)$ Super-Spinodal and Cubic Spinodal Separation:} Combining the exact Cayley--Hamilton isotropic cubic-gradient identity $|\nabla_K(\Tr H^3)|^2 = \frac{3}{2}(\Tr H^2)^2$ on $\su(3)$ with the global cutoff-free rational Lyapunov perturbation $\psi(g) = \varepsilon_0\bigl(\frac{Ms_1}{1+Ms_1} + \frac{Ms_2}{1+Ms_2}\bigr)$ ($M = c_M\beta_A^{2/3}$, $s_k = 3 - \operatorname{Re}(\omega^{-k}\Tr g)$), we prove uniformly across the entire 8-dimensional $\SU(3)$ cone $\beta_A \ge 1$, $d := \beta_F - 12\beta_A \ge 0$ that
+  \[
+    C_{\mathrm{P}}(\mu_{\beta_F, \beta_A}^{(3)}) \;\asymp\; \frac{1}{\beta_A^{2/3} + d},
+    \qquad
+    C_{\mathrm{LS}}(\mu_{\beta_F, \beta_A}^{(3)}) \;\asymp\; \frac{\beta_F}{\beta_A^{2/3} + d}.
+  \]
+  Right along the strictly unimodal $\SU(3)$ spinodal critical line $\beta_F = 12\beta_A$, $C_{\mathrm{P}} \asymp \beta_A^{-2/3} \to 0$ simultaneously with $C_{\mathrm{LS}} \asymp \beta_A^{+1/3} \to +\infty$ ($C_{\mathrm{LS}}/C_{\mathrm{P}} \asymp \beta_A$ without any metastable well, realizing the new $(-2/3, +1/3)$ cubic universality class), while $C_{\mathrm{LS}}^{\mathrm{inv}}(\Lambda_L) \ge c\,\beta_A^{+1/3}$ transfers unconditionally to 2D $\SU(3)$ gauge-invariant link dynamics.
+  \item \textbf{Exact $\SU(3)$ Piecewise Arrhenius Depth and First-Order $\CP^2$ Saddle Switch:} Across the entire metastable upper half-plane $\beta_A > 0$, $\beta_F < 12\beta_A$, $\lim_{\lambda \to +\infty} \frac{1}{\lambda}\log C_{\mathrm{P}}(\mu_{\lambda\beta_F,\lambda\beta_A}^{(3)}) = \lim_{\lambda \to +\infty} \frac{1}{\lambda}\log C_{\mathrm{LS}}(\mu_{\lambda\beta_F,\lambda\beta_A}^{(3)}) = m(V_{\beta_F,\beta_A})$, where $m(V)$ equals the exact cubic barrier $\frac{(12\beta_A - \beta_F)^3}{216\beta_A^2}$ on $0 \le \beta_F < 12\beta_A$, undergoes a first-order saddle switch at $\beta_F = 0$ ($V(c_\star) - V(\CP^2) = -\frac{\beta_F(\beta_F - 18\beta_A)^2}{216\beta_A^2}$), and equals the linear $\CP^2$-saddle barrier $8\beta_A + \frac{|\beta_F|}{2}$ on the entire second quadrant $\beta_F < 0$, $\beta_A > 0$ (breaking the $\beta_F \mapsto -\beta_F$ parity symmetry of $\SU(2)$).
+\end{enumerate}
+The 15 cleared-denominator algebraic regroupings, factorizations, and rational-arithmetic checks extracted from the manuscript's derivations (14 multivariate polynomial identities over $\Z$, hence identically over $\R$, plus the 5 cleared-denominator inequalities for $B_K(I, \frac{3}{5})$) are machine-checked in standalone constructive pure-\texttt{Init} Lean~4.36.0 (zero Mathlib, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}), while all Lie-theoretic, Taylor, and analytic proofs are carried out in full in this manuscript; concrete 3D compact-complement branch-and-bound, 2D Weyl-alcove spinodal bump, metastable barrier, and all-$N$ tables are certified by an AST-audited zero-float 55-digit interval-arithmetic verifier (\texttt{mpmath.iv}, 6-decimal directed outward rounding).
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In~\cite{Eriksson2026SU2}, the four-regime dynamical phase diagram of the mixed fundamental--adjoint (Bhanot--Creutz~\cite{BhanotCreutz1981}) $\SU(2)$ single-plaquette Gibbs measure was determined in full, uncovering an opposite-direction spinodal separation right along the strictly unimodal critical line $|\beta_F| = 4\beta_A > 0$: the Poincar\'e constant vanishes as $C_{\mathrm{P}} \asymp \beta_A^{-1/2} \to 0$ (diverging spectral gap) simultaneously with a diverging logarithmic Sobolev constant $C_{\mathrm{LS}} \asymp \beta_A^{+1/2} \to +\infty$ ($C_{\mathrm{LS}} / C_{\mathrm{P}} \asymp \beta_A$) in the complete absence of any metastable well. For $\SU(2)$, the radial marginal is one-dimensional ($\theta \in [0, \pi]$), the $\Z_2$ center $\{-I, +I\}$ is real, and center-flip multiplication $g \mapsto -g$ enforces exact $\beta_F \mapsto -\beta_F$ symmetry together with an $A_3$ quartic inflection at the antipode $-I$.
+
+The present paper resolves the higher-rank problem for $\SU(N)$ ($N \ge 2$)---and in complete, sharp two-sided 8-dimensional detail for the physical QCD gauge group $\SU(3)$---where two fundamental obstacles appear simultaneously:
+\begin{enumerate}
+  \item \textbf{Breakdown of 1D Muckenhoupt/Barthe--Roberto criteria:} For $N \ge 3$, the Weyl alcove of conjugacy classes has dimension $N - 1 \ge 2$ (and $\dim\SU(N) = N^2 - 1 \ge 8$), so one-dimensional Hardy inequalities no longer apply.
+  \item \textbf{Emergence of a new $A_2$ cubic spinodal universality class and $\beta_F \leftrightarrow -\beta_F$ parity breaking:} For every $N \ge 3$ with a complex center element $\zeta_k I = e^{2\pi i k/N} I$ satisfying $\cos\frac{2\pi k}{N} < 0$ and $\sin\frac{2\pi k}{N} \neq 0$ (starting with $\SU(3)$ at $\omega I = e^{2\pi i/3} I$, $\omega^2 I = e^{-2\pi i/3} I$), the cubic Lie-algebra invariant $\Tr(H^3)$ survives at the center spinodal line, whereas it vanishes identically at real center elements $\pm I$.
+\end{enumerate}
+Remarkably, we prove that on 8-dimensional $\SU(3)$, both obstacles yield to an exact algebraic structure: the Cayley--Hamilton quartic identity $\Tr(H^4) = \frac{1}{2}(\Tr H^2)^2$ on $\su(3)$ renders the cubic gradient norm $|\nabla_K(\Tr H^3)|^2 = \frac{3}{2}(\Tr H^2)^2$ \emph{perfectly isotropic} in all 8 dimensions, enabling an explicit, cutoff-free global rational Lyapunov function with zero cross terms that establishes sharp two-sided scaling $C_{\mathrm{P}} \asymp (\beta_A^{2/3} + d)^{-1}$ and $C_{\mathrm{LS}} \asymp \beta_F / (\beta_A^{2/3} + d)$ across the entire super-spinodal and spinodal cone $\beta_F \ge 12\beta_A \ge 12$.
+
+\subsection{Metric, Action, and Functional-Inequality Conventions}
+
+For $N \ge 2$, endow the special unitary group $\SU(N)$ (real dimension $D_N := N^2 - 1$) with the bi-invariant Killing inner product on its Lie algebra $\su(N) = \{X \in \C^{N \times N} : X^* = -X,\; \Tr(X) = 0\}$:
+\begin{equation}
+  \label{eq:killing-metric}
+  \langle X, Y \rangle_K \;:=\; -\Tr(XY) \;=\; \Tr(X^* Y).
+\end{equation}
+For a diagonal generator $X = i\operatorname{diag}(x_1, \dots, x_N) \in \su(N)$ ($\sum_{j=1}^N x_j = 0$), $\|X\|_K^2 = \sum_{j=1}^N x_j^2$; for $N = 2$, $\dd s_K^2 = 2\dd s_{S^3}^2$ (so $g_K$ is twice the round unit-$S^3$ metric). Under~\eqref{eq:killing-metric}, the Killing form satisfies $B(X, Y) = 2N\Tr(XY) = -2N\langle X, Y \rangle_K$, so $\Ric_{\SU(N)} = -\frac{1}{4} B = \frac{N}{2} g_K$ and every sectional curvature satisfies $0 \le K(X, Y) = \frac{1}{4}\|[X, Y]\|_K^2 \le \frac{1}{2}$ (for orthonormal $X, Y \in \su(N)$). In particular, the Bakry--\'Emery curvature-dimension theorem~\cite{BakryEmery1985,BakryGentilLedoux2014} gives
+\begin{equation}
+  \label{eq:haar-lsi}
+  C_{\mathrm{P}}(\mathrm{Haar}_{\SU(N)}) \;\le\; C_{\mathrm{LS}}(\mathrm{Haar}_{\SU(N)}) \;\le\; \frac{2}{N}
+  \qquad (\forall\,N \ge 2).
+\end{equation}
+Here, for any probability measure $\mu$ on a Riemannian manifold $(M, g)$, $C_{\mathrm{P}}(\mu)$ and $C_{\mathrm{LS}}(\mu)$ denote the optimal constants in
+\begin{align}
+  \Var_\mu(f) &\;\le\; C_{\mathrm{P}}(\mu) \int_M |\nabla f|^2\dd\mu, \label{eq:cp-def}\\
+  \Ent_\mu(f^2) := \int_M f^2 \log\frac{f^2}{\int_M f^2\dd\mu}\dd\mu &\;\le\; 2 C_{\mathrm{LS}}(\mu) \int_M |\nabla f|^2\dd\mu, \label{eq:cls-def}
+\end{align}
+for all smooth (or locally Lipschitz / $H^1$) $f : M \to \R$, with $C_{\mathrm{P}}(\mu) = \lambda_1(\mu)^{-1} \le C_{\mathrm{LS}}(\mu)$. We write $\nabla_K, \Delta_K, \Hess_K$ for the gradient, Laplace--Beltrami operator, and Riemannian Hessian with respect to $g_K$, and $\mathcal{L} := -\Delta_K + \nabla_K V \cdot \nabla_K$ for the symmetric Langevin generator in $L^2(\SU(N), \mu_V)$.
+
+The canonical Bhanot--Creutz single-plaquette Gibbs measure~\cite{BhanotCreutz1981} on $\SU(N)$ is
+\begin{align}
+  \label{eq:bc-sun}
+  \dd\mu_{\beta_F, \beta_A}^{(N)}(g)
+  &\;=\; \frac{1}{Z_N(\beta_F, \beta_A)}\exp\bigl(-V_{\beta_F, \beta_A}^{(N)}(g)\bigr)\dd\mathrm{Haar}_{\SU(N)}(g), \nonumber\\
+  V_{\beta_F, \beta_A}^{(N)}(g) &\;:=\; -\beta_F \operatorname{Re}\Tr(g) - \beta_A |\Tr(g)|^2.
+\end{align}
+(In standard lattice-gauge normalizations $\frac{1}{N}\operatorname{Re}\Tr_F(g)$ and $\frac{1}{N^2-1}\Tr_{\mathrm{adj}}(g) = \frac{|\Tr(g)|^2 - 1}{N^2 - 1}$, $\beta_F^{\mathrm{BC}} = N\beta_F$ and $\beta_A^{\mathrm{BC}} = (N^2 - 1)\beta_A$; for $N = 2$, $V_{\beta_F, \beta_A}^{(2)}(\theta) = -2\beta_F\cos\theta - 2\beta_A\cos(2\theta) - 2\beta_A$, matching the $\SU(2)$ convention of~\cite{Eriksson2026SU2} up to an overall factor of $2$ in $(\beta_F, \beta_A)$ and in the metric $g_K = 2 g_{S^3}$.)
+
+For a 2D open box $\Lambda_L = \{0, \dots, L\}^2$ ($L \ge 1$) with link variables $U = (U_e)_{e \in E(\Lambda_L)} \in \SU(N)^{E(\Lambda_L)}$ and product Killing link gradient $|\nabla_{\mathrm{links}} F(U)|^2 := \sum_{e \in E(\Lambda_L)} |\nabla_{K, U_e} F(U)|^2$, fixing a maximal spanning tree (axial gauge) gives a measure-preserving diffeomorphism from the based gauge-orbit space to $\SU(N)^{L^2}$ pushing the 2D Bhanot--Creutz Gibbs measure forward to the $L^2$-fold product $\mu_{\Lambda_L}^{\mathrm{ax}} = (\mu_{\beta_F, \beta_A}^{(N)})^{\otimes L^2}$~\cite{Driver1989,Levy2003}. As in~\cite{Eriksson2026SU2}, we denote by $C_{\mathrm{P}}^{\mathrm{inv}}(\Lambda_L)$ and $C_{\mathrm{LS}}^{\mathrm{inv}}(\Lambda_L)$ the constants in~\eqref{eq:cp-def}--\eqref{eq:cls-def} restricted to smooth gauge-invariant observables $F$ with respect to $|\nabla_{\mathrm{links}} F|^2$, and by $C_{\mathrm{P}}^{\mathrm{class}}(\mu^{(N)})$, $C_{\mathrm{LS}}^{\mathrm{class}}(\mu^{(N)})$ the single-plaquette constants restricted to smooth class functions $f(h g h^{-1}) = f(g)$.
+
+\subsection{Main Theorems}
+
+\begin{theorem}[All-$N$ Critical-Point Structure, $A_3$-Quartic vs.\ $A_2$-Cubic Spinodal Dichotomy, and 2D Transfer]
+\label{thm:all-n}
+Let $N \ge 2$ and $(\beta_F, \beta_A) \in \R^2$.
+\begin{enumerate}
+  \item[(i)] \textbf{Exact square completion, Casimir Laplacian, and Two-Eigenvalue Critical-Point Theorem:} For every $g \in \SU(N)$,
+  \begin{align}
+    4\beta_A\,V_{\beta_F, \beta_A}^{(N)}(g) &\;=\; -\bigl|2\beta_A \Tr(g) + \beta_F\bigr|^2 + \beta_F^2, \label{eq:all-n-sq}\\
+    \Delta_K V_{\beta_F, \beta_A}^{(N)}(g) &\;=\; \frac{N^2 - 1}{N}\,\beta_F \operatorname{Re}\Tr(g) + 2N\beta_A\bigl(|\Tr(g)|^2 - 1\bigr). \label{eq:all-n-lap}
+  \end{align}
+  Every critical point $g \in \SU(N)$ of $V_{\beta_F, \beta_A}^{(N)}$ either satisfies $2\beta_A\Tr(g) + \beta_F = 0$ (global maximum when $\beta_A > 0$, global minimum when $\beta_A < 0$; vacuous when $\beta_A = 0, \beta_F \neq 0$, and every $g \in \SU(N)$ when $\beta_A = \beta_F = 0$) or has at most two distinct eigenvalues.
+  \item[(ii)] \textbf{Exact $\Z_N$ center spinodal lines and $A_3$ vs.\ $A_2$ universality dichotomy:} At every center element $\zeta_k I = e^{2\pi i k/N} I$ ($k \in \{0, \dots, N-1\}$, $\theta_k := \frac{2\pi k}{N}$), the Killing Hessian is isotropic:
+  \[
+    \Hess_K V_{\beta_F, \beta_A}^{(N)}(\zeta_k I) \;=\; \bigl(2N\beta_A + \beta_F\cos\theta_k\bigr)\,g_K,
+  \]
+  vanishing along the critical line $\beta_F = \alpha_c(N, k)\,\beta_A$ with $\alpha_c(N, k) := -\frac{2N}{\cos\theta_k}$ ($\cos\theta_k \neq 0$). Writing $g = \zeta_k \exp(iH)$ ($H \in \C^{N\times N}$ traceless Hermitian, $\|H\|_K^2 = \Tr(H^2)$), along $\beta_F = \alpha_c(N, k)\beta_A$ the quartic $\Tr(H^4)$ coefficient cancels identically across all $N$:
+  \begin{equation}
+    \label{eq:all-n-taylor}
+    V_{\alpha_c \beta_A, \beta_A}^{(N)}(\zeta_k e^{iH}) - V_{\alpha_c \beta_A, \beta_A}^{(N)}(\zeta_k I)
+    \;=\; \frac{N}{3}\tan\theta_k\,\beta_A\,\Tr(H^3) - \frac{\beta_A}{4}\bigl(\Tr H^2\bigr)^2 + O_N\bigl(\beta_A\|H\|_K^5\bigr).
+  \end{equation}
+  Consequently, for every center sector with $\cos\theta_k < 0$ (so $\alpha_c(N, k) > 0$) and every $\beta_A \ge 1$, testing a radial class bump around $\zeta_k I$ yields universal constants $c_1(N, k), c_2(N, k) > 0$ such that:
+  \begin{itemize}
+    \item \emph{$A_3$ isotropic quartic class (even $N \ge 2$, $k = N/2$, $\zeta_{N/2} I = -I$, $\beta_F = 2N\beta_A$):} $\tan\pi = 0$, the cubic term vanishes, and
+    \[
+      C_{\mathrm{P}}^{\mathrm{class}}(\mu_{2N\beta_A, \beta_A}^{(N)}) \;\ge\; c_1(N)\,\beta_A^{-1/2},
+      \qquad
+      C_{\mathrm{LS}}^{\mathrm{class}}(\mu_{2N\beta_A, \beta_A}^{(N)}) \;\ge\; c_2(N)\,\beta_A^{+1/2}.
+    \]
+    \item \emph{$A_2$ cubic class ($N \ge 3$, $\cos\theta_k < 0$, $\sin\theta_k \neq 0$, starting at $\SU(3)$ with $\beta_F = 12\beta_A$):} $\tan\theta_k \neq 0$, the cubic term dominates, and
+    \[
+      C_{\mathrm{P}}^{\mathrm{class}}(\mu_{\alpha_c\beta_A, \beta_A}^{(N)}) \;\ge\; c_1(N, k)\,\beta_A^{-2/3},
+      \qquad
+      C_{\mathrm{LS}}^{\mathrm{class}}(\mu_{\alpha_c\beta_A, \beta_A}^{(N)}) \;\ge\; c_2(N, k)\,\beta_A^{+1/3}.
+    \]
+    \item \emph{Sharp unimodality threshold ($N \le 3$ vs.\ permanent metastability for $N \ge 4$):} For every $N \ge 4$, $\cos\frac{2\pi}{N} \ge 0$, so the adjacent center elements $\zeta_1 I, \zeta_{N-1} I$ have strictly positive Hessian $(2N\beta_A + \beta_F\cos\frac{2\pi}{N})g_K \ge 2N\beta_A g_K > 0$ and satisfy $V(\zeta_1 I) > V(I)$ throughout the entire first quadrant $\beta_F > 0, \beta_A > 0$. Consequently, along every first-quadrant ray $(\lambda\beta_F, \lambda\beta_A)$ ($\beta_F, \beta_A > 0$, including every line $\beta_F = \alpha_c(N, k)\beta_A$ with $N \ge 4$), $\zeta_1 I$ is a strict metastable local minimum and $C_{\mathrm{LS}}(\mu_{\lambda\beta_F,\lambda\beta_A}^{(N)}) \ge C_{\mathrm{P}}(\mu_{\lambda\beta_F,\lambda\beta_A}^{(N)}) \ge c_3 \lambda^{-D_N/2} e^{\lambda c_4}$ ($c_3, c_4 > 0$) grows exponentially in $\lambda$; the polynomial lower bounds above are strictly non-sharp for $N \ge 4$, and \emph{only} $N = 2$ ($A_3$ quartic) and $N = 3$ ($A_2$ cubic) admit a strictly unimodal spinodal critical line where the local center-sector exponents match the global two-sided scaling of $C_{\mathrm{P}}$ and $C_{\mathrm{LS}}$.
+  \end{itemize}
+  \item[(iii)] \textbf{Unconditional 2D $\SU(N)$ open-box transfer:} For every $N \ge 2$, $L \ge 1$, and $(\beta_F, \beta_A) \in \R^2$, $C_{\mathrm{P}}(\mu_{\Lambda_L}^{\mathrm{ax}}) = C_{\mathrm{P}}(\mu_{\beta_F,\beta_A}^{(N)})$ and $C_{\mathrm{LS}}(\mu_{\Lambda_L}^{\mathrm{ax}}) = C_{\mathrm{LS}}(\mu_{\beta_F,\beta_A}^{(N)})$ in the plaquette-holonomy product metric, while the gauge-invariant link dynamics satisfies
+  \[
+    C_{\mathrm{P}}^{\mathrm{inv}}(\Lambda_L) \;\ge\; \frac{1}{4}\,C_{\mathrm{P}}^{\mathrm{class}}(\mu_{\beta_F, \beta_A}^{(N)}),
+    \qquad
+    C_{\mathrm{LS}}^{\mathrm{inv}}(\Lambda_L) \;\ge\; \frac{1}{4}\,C_{\mathrm{LS}}^{\mathrm{class}}(\mu_{\beta_F, \beta_A}^{(N)}).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Defective-LSI-to-Rothaus Bound and Zero-Cross-Term Lyapunov Criterion]
+\label{thm:universal-tools}
+Let $(M, g)$ be a closed connected Riemannian manifold with normalized volume measure $\sigma$ and log-Sobolev constant $C_{\mathrm{LS}}(\sigma) < \infty$, and let $\dd\mu_V = Z^{-1} e^{-V}\dd\sigma$ for $V \in C^\infty(M)$.
+\begin{enumerate}
+  \item[(i)] \textbf{Defective LSI from reference measure and Rothaus transfer:} Every $f \in C^\infty(M)$ satisfies
+  \begin{align}
+    \label{eq:defective-lsi}
+    \Ent_{\mu_V}(f^2)
+    &\;\le\; 2 C_{\mathrm{LS}}(\sigma) \int_M |\nabla f|^2\dd\mu_V \nonumber\\
+    &\qquad + \left(\osc(V) + C_{\mathrm{LS}}(\sigma)\max_M\!\left(\Delta V - \tfrac{1}{2}|\nabla V|^2\right)\right)\int_M f^2\dd\mu_V.
+  \end{align}
+  Consequently, by Rothaus's lemma~\cite{Rothaus1985,BakryGentilLedoux2014},
+  \begin{equation}
+    \label{eq:rothaus-transfer}
+    C_{\mathrm{LS}}(\mu_V)
+    \;\le\; C_{\mathrm{LS}}(\sigma) + \left(1 + \frac{\osc(V)}{2} + \frac{C_{\mathrm{LS}}(\sigma)}{2}\max_M\!\left(\Delta V - \tfrac{1}{2}|\nabla V|^2\right)\right) C_{\mathrm{P}}(\mu_V).
+  \end{equation}
+  In particular, on $\SU(N)$ ($C_{\mathrm{LS}}(\mathrm{Haar}_{\SU(N)}) \le \frac{2}{N}$),~\eqref{eq:all-n-lap} gives
+  \begin{equation}
+    \label{eq:sun-rothaus}
+    C_{\mathrm{LS}}(\mu_{\beta_F, \beta_A}^{(N)})
+    \;\le\; \frac{2}{N} + \left(1 + N\Bigl(1 + \frac{N^2 - 1}{N^2}\Bigr)|\beta_F| + \Bigl(\frac{N^2}{2} + 2(N^2 - 1)\Bigr)|\beta_A|\right) C_{\mathrm{P}}(\mu_{\beta_F, \beta_A}^{(N)}).
+  \end{equation}
+  \item[(ii)] \textbf{Zero-cross-term Lyapunov-to-Poincar\'e criterion:} For every $\psi \in C^\infty(M)$, setting $W := \exp(\frac{1}{2} V - \psi) > 0$ yields the exact cross-term-free identity
+  \begin{equation}
+    \label{eq:zero-cross-lyap}
+    \frac{\mathcal{L} W}{W}
+    \;=\; \frac{1}{4}|\nabla V|^2 - \frac{1}{2}\Delta V + \Delta \psi - |\nabla \psi|^2.
+  \end{equation}
+  If there exist an open subset $U \subset M$ ($\mu_V(U) > 0$) and constants $\theta > 0$, $b \ge 0$ such that $\mathcal{L} W / W \ge \theta - b\,\mathbf{1}_U$ pointwise on $M$, then
+  \begin{equation}
+    \label{eq:lyap-poincare}
+    C_{\mathrm{P}}(\mu_V) \;\le\; \frac{1 + b\,C_{\mathrm{P}}(\mu_V|_U)}{\theta}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp Two-Sided 8-Dimensional $\SU(3)$ Super-Spinodal and Cubic Spinodal Separation]
+\label{thm:su3-spinodal}
+Consider the $\SU(3)$ Bhanot--Creutz measure $\mu_{\beta_F, \beta_A}^{(3)}$ on the entire cone $\beta_A \ge 1$, $d := \beta_F - 12\beta_A \ge 0$.
+\begin{enumerate}
+  \item[(i)] \textbf{Global Morse unimodality and exact chord-length potential:} For every $\beta_F \ge 12\beta_A > 0$, the identity $I \in \SU(3)$ is the unique local minimum of $V_{\beta_F, \beta_A}^{(3)}$ on $\SU(3)$. Writing $g = \omega \exp(iH)$ ($\omega = e^{2\pi i/3}$, $H$ traceless Hermitian with eigenvalues $x_1 + x_2 + x_3 = 0$), and setting $s_1(g) := 3 - \operatorname{Re}(\omega^{-1}\Tr g) = 2\sum_{j=1}^3 \sin^2(x_j/2)$ and $y(g) := \operatorname{Im}(\omega^{-1}\Tr g) = 4\sin\frac{x_1}{2}\sin\frac{x_2}{2}\sin\frac{x_1 + x_2}{2}$, the exact global chord-length identity holds:
+  \begin{equation}
+    \label{eq:su3-chord}
+    V_{\beta_F, \beta_A}^{(3)}(\omega e^{iH}) - V_{\beta_F, \beta_A}^{(3)}(\omega I)
+    \;=\; -\frac{d}{2}\,s_1 + \frac{\sqrt{3}}{2}(12\beta_A + d)\,y - \beta_A\bigl(s_1^2 + y^2\bigr).
+  \end{equation}
+  \item[(ii)] \textbf{Uniform two-sided 8D scaling across $\beta_A \ge 1$, $d \ge 0$:} There exist universal constants $0 < c_1 \le C_1 < \infty$ and $0 < c_2 \le C_2 < \infty$ such that uniformly for all $\beta_A \ge 1$ and $d = \beta_F - 12\beta_A \ge 0$,
+  \begin{equation}
+    \label{eq:su3-cone}
+    \frac{c_1}{\beta_A^{2/3} + d} \;\le\; C_{\mathrm{P}}(\mu_{\beta_F, \beta_A}^{(3)}) \;\le\; \frac{C_1}{\beta_A^{2/3} + d},
+    \qquad
+    \frac{c_2\,\beta_F}{\beta_A^{2/3} + d} \;\le\; C_{\mathrm{LS}}(\mu_{\beta_F, \beta_A}^{(3)}) \;\le\; \frac{C_2\,\beta_F}{\beta_A^{2/3} + d}.
+  \end{equation}
+  In particular:
+  \begin{itemize}
+    \item Right along the strictly unimodal $\SU(3)$ spinodal critical line $\beta_F = 12\beta_A$ ($d = 0$, $\beta_A \ge 1$),
+    \begin{align*}
+      C_{\mathrm{P}}(\mu_{12\beta_A, \beta_A}^{(3)}) &\;\asymp\; \beta_A^{-2/3} \;\to\; 0 \\
+      \text{simultaneously with}\qquad
+      C_{\mathrm{LS}}(\mu_{12\beta_A, \beta_A}^{(3)}) &\;\asymp\; \beta_A^{+1/3} \;\to\; +\infty,
+    \end{align*}
+    yielding $C_{\mathrm{LS}} / C_{\mathrm{P}} \asymp \beta_A$ without any metastable well, and $C_{\mathrm{LS}}^{\mathrm{inv}}(\Lambda_L) \ge \frac{c_2}{4}\beta_A^{+1/3}$ on every 2D $\SU(3)$ open box $\Lambda_L$.
+    \item Along every fixed super-spinodal ray $\beta_F = \alpha\beta_A$ ($\alpha > 12$), $C_{\mathrm{LS}}(\mu_{\alpha\beta_A, \beta_A}^{(3)})$ remains uniformly bounded in $\beta_A$ and satisfies $C_{\mathrm{LS}} \asymp \frac{\alpha}{\alpha - 12}$ for all $\beta_A \ge \max\bigl(1,\, (\alpha - 12)^{-3}\bigr)$ (and on $0 < \beta_A < 1$ via Remark~\ref{rem:su3-strip}), exhibiting a simple-pole blowup as $\alpha \downarrow 12^+$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete $\SU(3)$ Upper-Half-Plane Arrhenius Depth and First-Order $\CP^2$ Saddle Switch]
+\label{thm:su3-metastable}
+For every $(\beta_F, \beta_A)$ in the $\SU(3)$ metastable upper half-plane $\beta_A > 0$, $\beta_F < 12\beta_A$, define the piecewise-exact minimax elevation height
+\begin{equation}
+  \label{eq:su3-arrhenius}
+  m(V_{\beta_F, \beta_A}^{(3)})
+  \;:=\; \begin{cases}
+    \dfrac{(12\beta_A - \beta_F)^3}{216\,\beta_A^2} & \text{if } 0 \le \beta_F < 12\beta_A \quad (\text{cubic center-vortex wedge}), \\[10pt]
+    8\beta_A + \dfrac{|\beta_F|}{2} & \text{if } \beta_F < 0,\; \beta_A > 0 \quad (\CP^2\text{-saddle }\Z_2\text{-broken phase}).
+  \end{cases}
+\end{equation}
+Then along every fixed ray $(\lambda\beta_F, \lambda\beta_A)$ ($\lambda \ge 1$) with $\beta_A > 0$ and $\beta_F < 12\beta_A$, both $C_{\mathrm{P}}$ and $C_{\mathrm{LS}}$ grow exponentially with exact rate $m(V_{\beta_F, \beta_A}^{(3)})$:
+\begin{equation}
+  \label{eq:su3-exp-rate}
+  \lim_{\lambda \to +\infty} \frac{1}{\lambda} \log C_{\mathrm{P}}(\mu_{\lambda\beta_F, \lambda\beta_A}^{(3)})
+  \;=\; \lim_{\lambda \to +\infty} \frac{1}{\lambda} \log C_{\mathrm{LS}}(\mu_{\lambda\beta_F, \lambda\beta_A}^{(3)})
+  \;=\; m(V_{\beta_F, \beta_A}^{(3)}) \;>\; 0.
+\end{equation}
+In particular:
+\begin{enumerate}
+  \item[(i)] \textbf{Cubic vanishing at the spinodal $\beta_F \uparrow 12\beta_A$:} $m(V)$ vanishes cubically as $\frac{(12\beta_A - \beta_F)^3}{216\beta_A^2}$ (defining the critical crossover scaling window $\beta_F = 12\beta_A - T\beta_A^{2/3}$, where $m(V) = \frac{T^3}{216}$), in contrast to $\SU(2)$'s quadratic barrier $\frac{(4\beta_A - \beta_F)^2}{8\beta_A}$~\cite{Eriksson2026SU2}.
+  \item[(ii)] \textbf{First-order saddle switch at $\beta_F = 0$:} The active mountain-pass saddle switches continuously at $\beta_F = 0$ ($m(V_{0,\beta_A}) = 8\beta_A$) from the two-eigenvalue interior saddle $c_\star = \frac{6\beta_A - \beta_F}{12\beta_A}$ (for $0 < \beta_F < 12\beta_A$, slope $-\partial_{\beta_F} m|_{0^+} = +2$) to the $\CP^2$ antipodal conjugacy class $\operatorname{diag}(-1, -1, 1)$ (for $\beta_F < 0$, slope $-\partial_{\beta_F} m|_{0^-} = +\frac{1}{2}$, so $m$ is strictly decreasing in $\beta_F$ on both sides with a slope discontinuity of $+\frac{3}{2}$ at $\beta_F = 0$), governed by the exact difference $V(c_\star) - V(\CP^2) = -\frac{\beta_F(\beta_F - 18\beta_A)^2}{216\beta_A^2}$.
+  \item[(iii)] \textbf{Parity breaking across $\beta_F < 0$ and hidden subdominant $A_3$ bifurcation at $\beta_F = -6\beta_A$:} Unlike $\SU(2)$, $\SU(3)$ has no $\beta_F \mapsto -\beta_F$ symmetry and no unimodal super-spinodal phase in the second quadrant $\beta_F < 0, \beta_A > 0$, because the conjugate center wells $\omega I, \omega^2 I$ remain two degenerate global minima for all $\beta_F < 0$. The subdominant identity well $I$ loses local stability at $\beta_F = -6\beta_A$ via an $A_3$ isotropic quartic bifurcation ($V(e^{iH}) - V(I) = -\frac{\beta_A}{4}(\Tr H^2)^2 + O(\|H\|^6)$), while the dominant $\CP^2$ barrier $8\beta_A + \frac{|\beta_F|}{2}$ remains strictly larger than $V(c_\star) - V(I)$ on all of $-6\beta_A \le \beta_F < 0$ and smooth across $\beta_F = -6\beta_A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Complementary Strip $0 < \beta_A < 1$ and Lower Half-Plane $\beta_A \le 0$ in $\SU(3)$]
+\label{rem:su3-strip}
+On the strip $0 < \beta_A < 1$, $\beta_F \ge 12\beta_A$: if $\beta_F \le B_0 + 12$ (where $B_0 \ge 100$ is the universal threshold in Section~\ref{sec:su3-spinodal}), then $\osc(V) = O(1)$ gives $C_{\mathrm{P}}, C_{\mathrm{LS}} \asymp 1$ by Holley--Stroock; if $\beta_F > B_0 + 12$, then $0 < \beta_A < 1$ implies $d = \beta_F - 12\beta_A > \beta_F - 12 > \max(B_0,\, \frac{1}{2}\beta_F)$ and $\beta_A + d > B_0$. Taking $\psi \equiv 0$ in Theorem~\ref{thm:universal-tools}(ii), since $\delta_1 \le \frac{1}{8}$ implies $K = K_{1/8} \subset K_{\delta_1}$,~\eqref{eq:drift-on-K} yields $\frac{1}{4}|\nabla_K V|_K^2 - \frac{1}{2}\Delta_K V \ge c_K(\beta_A + d) \ge c_K d$ on $K$ with the same $c_K$ and $B_0$, while Lemma~\ref{lem:su3-cubic-grad}(iii) directly yields $-\frac{1}{2}\Delta_K V \ge \frac{3}{2} d$ on $\{s_1 \le \frac{1}{8}\} \cup \{s_2 \le \frac{1}{8}\}$ (no bump perturbation is needed); combining with Lemma~\ref{lem:su3-hess-ball} ($C_{\mathrm{P}}(\mu|_U) \le \frac{4}{\beta_F + 6\beta_A}$), Theorem~\ref{thm:universal-tools}(i)~\eqref{eq:sun-rothaus}, and the radial bump $f_\rho$ of width $\rho = c_\rho d^{-1}$ gives $C_{\mathrm{P}} \asymp \beta_F^{-1}$ and $C_{\mathrm{LS}} \asymp 1$ uniformly across $\beta_F > B_0 + 12$. On the antiferromagnetic lower half-plane $\beta_A = -A < 0$, the exact square completion~\eqref{eq:all-n-sq} reads $V_{\beta_F, -A}^{(N)}(g) = A\bigl|\Tr(g) - \frac{\beta_F}{2A}\bigr|^2 - \frac{\beta_F^2}{4A} \ge -\frac{\beta_F^2}{4A}$; in particular, for $\SU(3)$ at $\beta_F = 0$, $A \to +\infty$, this concentrates $\mu_{0, -A}^{(3)}$ on the connected 6-dimensional flag manifold $\SU(3)/T^2 = \{\Tr(g) = 0\}$ (orbit of $\operatorname{diag}(1, \omega, \omega^2)$), suggesting $O(1)$ spectral-gap behavior whose rigorous Morse--Bott analysis we leave to future work.
+\end{remark}
+
+\subsection{Verification Scope and Artifacts}
+\label{sec:scope}
+
+The companion MIT repository separates formal algebraic verification, rigorous interval-arithmetic certification, and analytic proofs into three explicitly delineated layers:
+\begin{itemize}
+  \item \textbf{Constructive Pure-\texttt{Init} Lean~4.36.0 (\lthm{lean/SUNBhanotCreutzSpinodalLSI.lean}):} 15 public theorems over $\Z$ (zero Mathlib, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}), audited in \lthm{lean/audit_axioms_output.txt} as depending strictly on \texttt{[propext, Quot.sound]}. These theorems machine-check the cleared-denominator algebraic regroupings, factorizations, substitutions, and numeric inequalities of hand-derived coefficients from Sections~\ref{sec:all-n}--\ref{sec:su3-meta} (they do \emph{not} formalize the Lie-theoretic completeness identities, Taylor expansions, Riemannian Hessian block-diagonalizations, integration-by-parts steps, or analytic bounds, which are proved in full in this manuscript):
+  \begin{enumerate}\sloppy
+    \item 14 cleared-denominator multivariate polynomial identities proved by a self-contained constructive nested-Horner ring normalizer (\texttt{P1}/\texttt{P2}/\texttt{P3}, \texttt{E1}/\texttt{E3}) checked by kernel \texttt{rfl} (combined with \texttt{omega}, \texttt{Int.mul\_add}, \texttt{Int.mul\_sub}, and \texttt{ac\_rfl}): the square completion (\lthm{all_n_square_completion_exact}), distributive regrouping of the hand-derived even center-Taylor coefficients showing simultaneous $s_2$/$s_4$ cancellation (\lthm{all_n_center_quartic_cancellation_exact}), $\SU(3)$ eigenvalue quartic identity (\lthm{su3_cayley_hamilton_quartic_identity}), traceless cubic-gradient norm identity (\lthm{su3_isotropic_cubic_gradient_identity}), two-eigenvalue slice derivative factorization (\lthm{su3_slice_derivative_factorization}), parallel and transverse saddle Hessian factorizations (\lthm{su3_hessian_para_at_saddle}, \lthm{su3_hessian_perp_at_saddle}), substitution into the hand-derived slice Laplacian polynomial at $c_\star$ (\lthm{su3_laplacian_at_saddle_identity}), cubic Arrhenius barrier difference (\lthm{su3_cubic_arrhenius_barrier_identity}), $\CP^2$ saddle-switch difference (\lthm{su3_saddle_switch_identity}), identity-well subdominance difference (\lthm{su3_identity_well_subdominance_identity}), bilinear cross-term cancellation $2(a - 2p) - (a - 4p + 4b) = a - 4b$ (\lthm{zero_cross_term_lyapunov_identity}), rational Lyapunov bump numerator polynomial decomposition (\lthm{lyapunov_bump_numerator_identity}), and $\SU(3)$ chord-length algebraic regroupings (\lthm{su3_chord_potential_identities});
+    \item 1 concrete 5-part integer arithmetic theorem (\lthm{su3_hessian_ball_3_5_exact}, proved by \texttt{omega}) verifying the five cleared-denominator numeric inequalities used on $U = B_K(I, \frac{3}{5})$ in Lemma~\ref{lem:su3-hess-ball}.
+  \end{enumerate}
+  Because a multivariate polynomial in $\Z[x_1, \dots, x_n]$ vanishing on all of $\Z^n$ is the zero polynomial in $\Z[x_1, \dots, x_n]$ and hence vanishes identically on $\R^n$ (a standard meta-step outside Lean), Theorems~1--13 and~15 hold identically over $\R$; and because $\Z \hookrightarrow \Q \hookrightarrow \R$ is an order-preserving embedding, the five concrete numeric inequalities of Theorem~14 hold directly over $\Q$ and $\R$.
+  \item \textbf{AST-Audited Zero-Float 55-Digit Verifier (\lthm{scripts/verify_zero_float.py}):} Subjected to a syntactic AST hygiene check (\texttt{[0, 0, 0, 0]} float literals, \texttt{float()} calls, forbidden imports, and \texttt{int/int} literal divisions). At working precision \texttt{mp.dps = 55} with 6-decimal mathematically directed outward rounding, it verifies: (a) the $\SU(3)$ Weyl integration normalization self-test; (b) a rigorous 3D interval branch-and-bound proof over $149{,}542$ boxes ($0$ uncertified) establishing the compact-complement Lyapunov constants $c_\star = \frac{1}{100}$ and $\eta_\star = \frac{1}{40}$ on $K \times [0, 1]$ ($s_k \ge \frac{1}{8}$); (c) concrete finite-coupling 2D Weyl-alcove radial bump lower bounds on the $\SU(3)$ cubic spinodal line $\beta_F = 12\beta_A$ ($\beta_A \in \{10, 40, 160, 640\}$, zero external criteria); (d) concrete finite-coupling lower bounds across the $\SU(3)$ metastable wedge and $\CP^2$-saddle broken phase ($\beta_A = 20$, $\beta_F \in \{-40, -20, 0, 60, 120, 180\}$); and (e) the all-$N$ ($N = 2, \dots, 6$) universality dichotomy table. All 6 Lean and verifier artifacts are SHA-256 locked in \lthm{certificates/report.json}; \lthm{tests/test_certificates.py} runs 7 zero-float \texttt{pytest} checks on the stored report and hashes, while \lthm{.github/workflows/ci.yml} rebuilds Lean from scratch, diffs \lthm{lean/audit_axioms_output.txt}, re-runs \lthm{scripts/verify_zero_float.py}, checks \texttt{git diff --exit-code certificates/report.json} for bit-exact reproducibility, and executes \texttt{pytest -v -W error}.
+  \item \textbf{Analytic Proofs in This Manuscript:} Lie-group Casimir and Killing-Hessian derivations, all-$N$ Taylor expansions and geodesic bump lower bounds, the defective-LSI-to-Rothaus and zero-cross-term Lyapunov theorems, global 8D $\SU(3)$ Morse and Lyapunov bounds, and the exact minimax tube and sublevel-cutoff proofs of Theorem~\ref{thm:su3-metastable} are proved in full in Sections~\ref{sec:all-n}--\ref{sec:su3-meta}.
+\end{itemize}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:all-n}: All-\texorpdfstring{$N$}{N} Structure and Spinodal Universality Dichotomy}
+\label{sec:all-n}
+
+\subsection{Square Completion, Casimir Laplacian, and Two-Eigenvalue Critical Points}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-n}(i)]
+Writing $\Tr(g) = r + i m$ ($r, m \in \R$), the identity $4\beta_A(-\beta_F r - \beta_A(r^2 + m^2)) = -((2\beta_A r + \beta_F)^2 + (2\beta_A m)^2) + \beta_F^2$ is immediate (\lthm{all_n_square_completion_exact}), giving~\eqref{eq:all-n-sq}.
+
+Let $\{T_a\}_{a=1}^{N^2 - 1}$ be an orthonormal basis of $(\su(N), \langle \cdot, \cdot \rangle_K)$, so $\Tr(T_a^* T_b) = -\Tr(T_a T_b) = \delta_{ab}$. By the $\su(N)$ completeness relation, for all $A, B \in \C^{N \times N}$,
+\begin{equation}
+  \label{eq:sun-completeness}
+  \sum_{a=1}^{N^2 - 1} T_a^2 \;=\; -\frac{N^2 - 1}{N}\,I,
+  \qquad
+  \sum_{a=1}^{N^2 - 1} \Tr(A T_a)\Tr(B T_a) \;=\; -\left(\Tr(AB) - \frac{1}{N}\Tr(A)\Tr(B)\right).
+\end{equation}
+(Indeed, expanding an arbitrary $A \in \C^{N\times N}$ into its traceless skew-Hermitian and Hermitian parts shows that the trace-free orthogonal projection onto $\su(N)$ satisfies $\sum_a (T_a)_{ij}(T_a)_{kl} = -(\delta_{il}\delta_{jk} - \frac{1}{N}\delta_{ij}\delta_{kl})$.) For the left-invariant vector fields $(L_a f)(g) := \frac{\dd}{\dd s}\big|_{s=0} f(g e^{s T_a})$, we have $\Delta_K = \sum_{a=1}^{N^2 - 1} L_a^2$. Hence:
+\begin{itemize}
+  \item For $f(g) = \Tr(g)$: $(L_a^2 f)(g) = \Tr(g T_a^2)$, so $\Delta_K \Tr(g) = -\frac{N^2 - 1}{N}\Tr(g)$ and $\Delta_K \operatorname{Re}\Tr(g) = -\frac{N^2 - 1}{N}\operatorname{Re}\Tr(g)$.
+  \item For $h(g) = |\Tr(g)|^2 = \Tr(g)\Tr(g^{-1})$: using $L_a \Tr(g^{-1}) = -\Tr(T_a g^{-1})$,
+  \[
+    \Delta_K h(g)
+    \;=\; \sum_a \Bigl(\Tr(g T_a^2)\Tr(g^{-1}) - 2\Tr(g T_a)\Tr(T_a g^{-1}) + \Tr(g)\Tr(T_a^2 g^{-1})\Bigr).
+  \]
+  Applying~\eqref{eq:sun-completeness} with $A = g$, $B = g^{-1}$ gives $\sum_a \Tr(g T_a)\Tr(T_a g^{-1}) = -N + \frac{1}{N}|\Tr(g)|^2$, whence
+  \[
+    \Delta_K(|\Tr(g)|^2)
+    \;=\; -\frac{2(N^2 - 1)}{N}|\Tr(g)|^2 + 2N - \frac{2}{N}|\Tr(g)|^2
+    \;=\; -2N\bigl(|\Tr(g)|^2 - 1\bigr).
+  \]
+\end{itemize}
+Taking the linear combination $V = -\beta_F\operatorname{Re}\Tr - \beta_A|\Tr|^2$ yields~\eqref{eq:all-n-lap}.
+
+For the critical-point classification, since $V_{\beta_F, \beta_A}^{(N)}$ is a class function on $\SU(N)$, every $g \in \SU(N)$ is conjugate to a diagonal matrix $\operatorname{diag}(e^{i\theta_1}, \dots, e^{i\theta_N})$ ($\sum_{j=1}^N \theta_j \equiv 0 \pmod{2\pi}$). At a diagonal matrix, every off-diagonal Lie-algebra derivative vanishes identically (as $g \mapsto g(I + s T_{jk} + O(s^2))$ shifts the diagonal entries only at order $O(s^2)$), so $g$ is critical if and only if the torus gradient $(\partial_{\theta_j} V)_{j=1}^N$ is proportional to $(1, \dots, 1)$:
+\begin{equation}
+  \label{eq:all-n-crit}
+  \frac{\partial V}{\partial \theta_j}
+  \;=\; \bigl(\beta_F + 2\beta_A \operatorname{Re}\Tr(g)\bigr)\sin\theta_j - \bigl(2\beta_A \operatorname{Im}\Tr(g)\bigr)\cos\theta_j
+  \;=\; \mu
+  \qquad (j = 1, \dots, N),
+\end{equation}
+for some Lagrange multiplier $\mu \in \R$. Set $A := \beta_F + 2\beta_A\operatorname{Re}\Tr(g)$ and $B := 2\beta_A\operatorname{Im}\Tr(g)$.
+\begin{itemize}
+  \item If $(A, B) = (0, 0)$, then $2\beta_A\Tr(g) + \beta_F = 0$, where~\eqref{eq:all-n-sq} attains its global maximum for $\beta_A > 0$ and its global minimum for $\beta_A < 0$ (while for $\beta_A = 0, \beta_F \neq 0$ this case is vacuous, and for $\beta_A = \beta_F = 0$ every $g \in \SU(N)$ is critical).
+  \item If $(A, B) \neq (0, 0)$, write $A\sin\theta_j - B\cos\theta_j = \sqrt{A^2 + B^2}\,\sin(\theta_j - \delta) = \mu$. On $\R / 2\pi\Z$, the equation $\sin(\theta - \delta) = \mu / \sqrt{A^2 + B^2}$ has at most two solutions modulo $2\pi$. Hence $g$ has at most two distinct eigenvalues. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Center-Element Taylor Expansion, Universality Dichotomy, and 2D Transfer}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-n}(ii)--(iii)]
+Fix a center element $\zeta_k I = e^{i\theta_k} I$ ($\theta_k = \frac{2\pi k}{N}$) and write $g = \zeta_k \exp(iH)$ where $H \in \C^{N\times N}$ is traceless Hermitian (so $X = iH \in \su(N)$ has $\|X\|_K^2 = \Tr(H^2)$). Set $s_m := \Tr(H^m)$ ($s_1 = 0$, $s_2 = \|H\|_K^2$). Expanding $e^{iH} = I + iH - \frac{1}{2}H^2 - \frac{i}{6}H^3 + \frac{1}{24}H^4 + O(\|H\|_K^5)$ yields
+\begin{align*}
+  \Tr(e^{iH}) &\;=\; \left(N - \frac{1}{2} s_2 + \frac{1}{24} s_4\right) - i\left(\frac{1}{6} s_3\right) + O_N(\|H\|_K^5), \\
+  \operatorname{Re}\bigl(\zeta_k \Tr(e^{iH})\bigr) &\;=\; \cos\theta_k\left(N - \frac{1}{2} s_2 + \frac{1}{24} s_4\right) + \frac{\sin\theta_k}{6}\,s_3 + O_N(\|H\|_K^5), \\
+  \bigl|\Tr(e^{iH})\bigr|^2 &\;=\; N^2 - N s_2 + \frac{1}{4} s_2^2 + \frac{N}{12} s_4 + O_N(\|H\|_K^6).
+\end{align*}
+Substituting into $V_{\beta_F, \beta_A}^{(N)}(\zeta_k e^{iH}) - V_{\beta_F, \beta_A}^{(N)}(\zeta_k I)$ gives
+\begin{align}
+  \label{eq:center-taylor-general}
+  V(\zeta_k e^{iH}) - V(\zeta_k I)
+  &\;=\; \frac{2N\beta_A + \beta_F\cos\theta_k}{2}\,s_2
+    - \frac{\beta_F\sin\theta_k}{6}\,s_3
+    - \frac{\beta_A}{4}\,s_2^2 \nonumber\\
+  &\qquad - \frac{2N\beta_A + \beta_F\cos\theta_k}{24}\,s_4
+    + O_N\bigl((|\beta_F| + |\beta_A|)\|H\|_K^5\bigr).
+\end{align}
+Reading off the quadratic form proves $\Hess_K V(\zeta_k I) = (2N\beta_A + \beta_F\cos\theta_k)\,g_K$. Along the center-spinodal line $\beta_F = \alpha_c(N, k)\beta_A$ with $\alpha_c(N, k) = -\frac{2N}{\cos\theta_k}$ ($\cos\theta_k \neq 0$), the coefficient $2N\beta_A + \beta_F\cos\theta_k$ vanishes identically in \emph{both} the quadratic $s_2$ term and the quartic $s_4$ term for every $N \ge 2$ and every $k$ (\lthm{all_n_center_quartic_cancellation_exact}), while $-\frac{\beta_F\sin\theta_k}{6} = \frac{N}{3}\tan\theta_k\,\beta_A$, proving~\eqref{eq:all-n-taylor}.
+
+Now assume $\cos\theta_k < 0$ (so $\alpha_c(N, k) > 0$) and $\beta_A \ge 1$. Define the conjugation-invariant geodesic radial bump around $\zeta_k I$:
+\[
+  f_r(g) \;:=\; \mathrm{clip}\!\left(\frac{2r - \dist_K(g, \zeta_k I)}{r},\; 0,\; 1\right),
+\]
+with $r := r_0(N)\beta_A^{-1/4}$ in the $A_3$ quartic case ($\tan\theta_k = 0$, $2k = N$) and $r := r_0(N)\beta_A^{-1/3}$ in the $A_2$ cubic case ($\tan\theta_k \neq 0$), choosing $r_0(N) > 0$ small enough that $2r \le \frac{1}{4}\operatorname{inj}(\SU(N))$ and $|V(\zeta_k e^{iH}) - V(\zeta_k I)| \le \frac{1}{2}$ on the entire geodesic ball $B_K(\zeta_k I, 2r)$ (by~\eqref{eq:all-n-taylor}). Since $f_r$ is a Lipschitz class function with $|\nabla_K f_r| = r^{-1}$ almost everywhere on $B_K(\zeta_k I, 2r) \setminus B_K(\zeta_k I, r)$ and $0$ elsewhere, and the Riemannian Jacobian in normal coordinates around $\zeta_k I$ is bounded above and below by positive $N$-dependent constants on $B_K(\zeta_k I, 2r)$, we obtain (with $D_N = N^2 - 1$):
+\begin{itemize}
+  \item Setting
+  \begin{align*}
+    M_{\mathrm{core}} &\;:=\; \int_{B_K(\zeta_k I, r)} e^{-(V - V(\zeta_k I))}\dd\mathrm{Haar} \;\asymp_N\; r^{D_N}, \\
+    M_{\mathrm{ann}} &\;:=\; \int_{B_K(\zeta_k I, 2r) \setminus B_K(\zeta_k I, r)} e^{-(V - V(\zeta_k I))}\dd\mathrm{Haar} \;\asymp_N\; r^{D_N},
+  \end{align*}
+  we obtain $\mathcal{E}(f_r) \asymp_N Z_N^{-1} e^{-V(\zeta_k I)} r^{D_N - 2}$ and $\E[f_r^2] \asymp_N Z_N^{-1} e^{-V(\zeta_k I)} r^{D_N}$.
+  \item Meanwhile, $V(\zeta_k I) - V(I) = N(1 - \cos\theta_k)\beta_F = -2N^2\frac{1 - \cos\theta_k}{\cos\theta_k}\beta_A =: \Gamma_{N,k}\,\beta_A > 0$, while around $I$ we have $V(e^{iH}) - V(I) \le C_N \beta_A \|H\|_K^2$, giving $Z_{\mathrm{main}} := \int_{\SU(N)} e^{-(V - V(I))}\dd\mathrm{Haar} \ge c_N \beta_A^{-D_N / 2}$. Hence
+  \[
+    \mu(\mathrm{supp}(f_r)) \;\le\; C'_N \beta_A^{D_N/2} r^{D_N} e^{-\Gamma_{N,k} \beta_A}.
+  \]
+  For all $\beta_A \ge B_1(N, k)$ sufficiently large, $\mu(\mathrm{supp}(f_r)) \le \frac{1}{2}$, so Cauchy--Schwarz $(\E[f_r])^2 \le \mu(\mathrm{supp}(f_r))\E[f_r^2]$ yields $\Var(f_r) \ge \frac{1}{2}\E[f_r^2]$ and
+  \[
+    C_{\mathrm{P}}^{\mathrm{class}}(\mu_{\alpha_c\beta_A, \beta_A}^{(N)})
+    \;\ge\; \frac{\Var(f_r)}{\mathcal{E}(f_r)} \;\ge\; c_1(N, k)\,r^2.
+  \]
+  Furthermore, $\log(1/\E[f_r^2]) \ge \Gamma_{N,k}\beta_A - O_N(\log(2 + \beta_A))$ and $f_r^2\log(f_r^2) \ge -e^{-1}$ on the annulus give
+  \[
+    \Ent(f_r^2) \;\ge\; \E[f_r^2]\log\frac{1}{\E[f_r^2]} - e^{-1}\frac{e^{-V(\zeta_k I)}}{Z_N} M_{\mathrm{ann}}
+    \;\ge\; c'_N\,\beta_A\,\E[f_r^2]
+  \]
+  for $\beta_A \ge B_2(N, k)$, whence $C_{\mathrm{LS}}^{\mathrm{class}}(\mu_{\alpha_c\beta_A, \beta_A}^{(N)}) \ge \frac{\Ent(f_r^2)}{2\mathcal{E}(f_r)} \ge c_2(N, k)\,\beta_A r^2$. On the compact interval $\beta_A \in [1, \max(B_1, B_2)]$, Holley--Stroock perturbation~\cite{HolleyStroock1987} relative to $\mathrm{Haar}_{\SU(N)}$ bounds $C_{\mathrm{LS}}^{\mathrm{class}} \ge C_{\mathrm{P}}^{\mathrm{class}} \ge c_3(N, k) > 0$ uniformly, proving both local radial-bump lower bounds in part~(ii) for all $\beta_A \ge 1$.
+\end{itemize}
+
+For the sharp unimodality threshold, fix $N \ge 4$ and any $(\beta_F, \beta_A)$ with $\beta_F > 0, \beta_A > 0$. Since $\theta_1 = \frac{2\pi}{N} \in (0, \frac{\pi}{2}]$, we have $\cos\theta_1 \ge 0$, so at $\zeta_1 I$ (and $\zeta_{N-1} I$), $\Hess_K V(\zeta_1 I) = (2N\beta_A + \beta_F\cos\theta_1)g_K \ge 2N\beta_A g_K > 0$ while $V(\zeta_1 I) - V(I) = N(1 - \cos\theta_1)\beta_F > 0$. Choosing a fixed small geodesic radius $r_1 > 0$ such that $V(g) - V(\zeta_1 I) \ge \frac{1}{2} N\beta_A \dist_K(g, \zeta_1 I)^2$ on $B_K(\zeta_1 I, 2r_1)$ and $I \notin B_K(\zeta_1 I, 2r_1)$, the radial Lipschitz cutoff $f_1(g) := \mathrm{clip}((2r_1 - \dist_K(g, \zeta_1 I))/r_1, 0, 1)$ under $\mu_{\lambda\beta_F, \lambda\beta_A}^{(N)}$ satisfies $\E[f_1^2] \ge c_1 \lambda^{-D_N/2} Z_\lambda^{-1} e^{-\lambda V(\zeta_1 I)}$, $\mu_\lambda(\mathrm{supp}(f_1)) \to 0$ exponentially (so $\Var(f_1) \ge \frac{1}{2}\E[f_1^2]$ for large $\lambda$), and $\mathcal{E}(f_1) \le C_1 r_1^{-2} Z_\lambda^{-1} e^{-\lambda(V(\zeta_1 I) + \frac{1}{2} N\beta_A r_1^2)}$; dividing yields $C_{\mathrm{LS}} \ge C_{\mathrm{P}} \ge c_3 \lambda^{-D_N/2} e^{\lambda c_4}$ with $c_4 = \frac{1}{2} N\beta_A r_1^2 > 0$ along every first-quadrant ray (in particular along every $\beta_F = \alpha_c(N, k)\beta_A$ line for $N \ge 4$).
+
+For part~(iii), axial-gauge fixing on $\Lambda_L = \{0, \dots, L\}^2$ tensorizes the product measure $\mu_{\Lambda_L}^{\mathrm{ax}} = (\mu_{\beta_F, \beta_A}^{(N)})^{\otimes L^2}$~\cite{Driver1989,Levy2003,BakryGentilLedoux2014}. For the link-gradient lower bounds, pick any plaquette $p_0 \in \mathcal{P}(\Lambda_L)$ and any smooth class function $f : \SU(N) \to \R$, and define the smooth gauge-invariant observable $F(U) := f(P_{p_0}(U))$. The marginal law of $P_{p_0}$ under the 2D Gibbs measure is identically $\mu_{\beta_F, \beta_A}^{(N)}$, so $\Var_{\mu_{\Lambda_L}}(F) = \Var_{\mu^{(N)}}(f)$ and $\Ent_{\mu_{\Lambda_L}}(F^2) = \Ent_{\mu^{(N)}}(f^2)$. Since $P_{p_0}$ is a product of four distinct link variables $U_{e_1}, U_{e_2}, U_{e_3}, U_{e_4}$ around $\partial p_0$ and the Killing metric $g_K$ is bi-invariant, differentiating $F(U)$ with respect to each $U_{e_m}$ gives $|\nabla_{K, U_{e_m}} F(U)|^2 = |\nabla_K f(P_{p_0}(U))|^2$, and zero on all other links, so $|\nabla_{\mathrm{links}} F(U)|^2 = 4 |\nabla_K f(P_{p_0}(U))|^2$. Optimizing over smooth class functions $f$ proves part~(iii).
+\end{proof}
+
+Table~\ref{tab:all-n} records the 55-digit certified center-spinodal thresholds, local degeneracy classes, and global unimodality status across $N \in \{2, 3, 4, 5, 6\}$ from \lthm{certificates/report.json} (note that $\SU(6)$ exhibits both local $A_2$ and $A_3$ center sectors at $k = 2$ and $k = 3$, while every $N \ge 4$ remains globally metastable on the first quadrant because $\zeta_1 I, \zeta_{N-1} I$ have strictly positive Hessian).
+
+\begin{table}[t]
+\centering
+\caption{55-digit directed outward-rounded \texttt{mpmath.iv} classification of center-spinodal sectors ($\cos\frac{2\pi k}{N} < 0$) across $\SU(N)$ ($N = 2, \dots, 6$), listing one representative $1 \le k \le \lfloor N/2 \rfloor$ per complex-conjugate pair $\{k, N - k\}$ (the conjugate sectors $(N, k) = (3, 2), (5, 3), (6, 4)$ have identical $\alpha_c$, identical action gap, and opposite-sign cubic coefficient). Columns report the local degeneracy class, local radial-bump exponents for $(C_{\mathrm{P}}, C_{\mathrm{LS}})$ in Theorem~\ref{thm:all-n}(ii), global regime at $\beta_F = \alpha_c\beta_A$ (sharp unimodal spinodal only for $N \in \{2, 3\}$; exponential metastability from $\zeta_1 I, \zeta_{N-1} I$ for $N \ge 4$), $\alpha_c(N, k) = -\frac{2N}{\cos(2\pi k/N)}$, the cubic coefficient $\frac{N}{3}\tan\frac{2\pi k}{N}$, and the action gap $(V(\zeta_k I) - V(I))/\beta_A$.}
+\label{tab:all-n}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rrlllllr@{}}
+\toprule
+$N$ & $k$ & Class & Bump exp. & Global regime & $\alpha_c(N, k)$ & Cubic coeff. & Gap $/ \beta_A$ \\
+\midrule
+$2$ & $1$ & $A_3$ & $(-1/2, +1/2)$ & Unimodal (sharp)      & $[4.000000,\, 4.000001]$   & $[0.000000,\, 0.000000]$   & $[15.999999,\, 16.000001]$ \\
+$3$ & $1$ & $A_2$ & $(-2/3, +1/3)$ & Unimodal (sharp)      & $[11.999999,\, 12.000001]$ & $[-1.732051,\, -1.732050]$ & $[53.999999,\, 54.000001]$ \\
+$4$ & $2$ & $A_3$ & $(-1/2, +1/2)$ & Metast.\ ($\zeta_1 I$) & $[8.000000,\, 8.000001]$   & $[0.000000,\, 0.000000]$   & $[63.999999,\, 64.000001]$ \\
+$5$ & $2$ & $A_2$ & $(-2/3, +1/3)$ & Metast.\ ($\zeta_1 I$) & $[12.360679,\, 12.360680]$ & $[-1.210905,\, -1.210904]$ & $[111.803398,\, 111.803399]$ \\
+$6$ & $2$ & $A_2$ & $(-2/3, +1/3)$ & Metast.\ ($\zeta_1 I$) & $[23.999999,\, 24.000001]$ & $[-3.464102,\, -3.464101]$ & $[215.999999,\, 216.000001]$ \\
+$6$ & $3$ & $A_3$ & $(-1/2, +1/2)$ & Metast.\ ($\zeta_1 I$) & $[12.000000,\, 12.000001]$ & $[0.000000,\, 0.000000]$   & $[143.999999,\, 144.000001]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:universal-tools}: Defective-LSI-to-Rothaus and Zero-Cross-Term Lyapunov}
+\label{sec:universal-tools}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal-tools}(i)]
+By homogeneity, assume $f \in C^\infty(M)$ is normalized so $\int_M f^2\dd\mu_V = 1$. Define $h := Z^{-1/2} e^{-V/2} f \in C^\infty(M)$, so $\int_M h^2\dd\sigma = 1$. Writing $V_{\min} := \min_M V$, the entropy identity gives
+\begin{align*}
+  \Ent_\sigma(h^2)
+  &\;=\; \int_M f^2 \log\!\left(f^2 Z^{-1} e^{-V}\right)\dd\mu_V
+  \;=\; \Ent_{\mu_V}(f^2) - \int_M (V - V_{\min}) f^2\dd\mu_V - \log\!\bigl(Z e^{V_{\min}}\bigr).
+\end{align*}
+Because $Z e^{V_{\min}} = \int_M e^{-(V - V_{\min})}\dd\sigma \le \sigma(M) = 1$, we have $\log(Z e^{V_{\min}}) \le 0$, while $V - V_{\min} \le \osc(V)$ everywhere on $M$. Hence
+\begin{equation}
+  \label{eq:ent-transfer}
+  \Ent_{\mu_V}(f^2) \;\le\; \Ent_\sigma(h^2) + \osc(V)\int_M f^2\dd\mu_V.
+\end{equation}
+For the Dirichlet energy of $h$, since $\nabla h = Z^{-1/2} e^{-V/2}(\nabla f - \frac{1}{2} f \nabla V)$ and $\partial M = \emptyset$, integration by parts yields
+\begin{align*}
+  \int_M |\nabla h|^2\dd\sigma
+  &\;=\; \int_M \left(|\nabla f|^2 - \frac{1}{2}\nabla(f^2)\cdot\nabla V + \frac{1}{4} f^2 |\nabla V|^2\right)\frac{e^{-V}}{Z}\dd\sigma \\
+  &\;=\; \int_M |\nabla f|^2\dd\mu_V + \frac{1}{2Z}\int_M f^2 \operatorname{div}\bigl(e^{-V}\nabla V\bigr)\dd\sigma + \frac{1}{4}\int_M f^2 |\nabla V|^2\dd\mu_V \\
+  &\;=\; \int_M |\nabla f|^2\dd\mu_V + \int_M f^2\left(\frac{1}{2}\Delta V - \frac{1}{4}|\nabla V|^2\right)\dd\mu_V.
+\end{align*}
+Applying $\Ent_\sigma(h^2) \le 2 C_{\mathrm{LS}}(\sigma)\int_M |\nabla h|^2\dd\sigma$ inside~\eqref{eq:ent-transfer} proves~\eqref{eq:defective-lsi}.
+
+By Rothaus's lemma~\cite{Rothaus1985} (see~\cite[Proposition~5.1.3]{BakryGentilLedoux2014}), any defective log-Sobolev inequality $\Ent_\mu(f^2) \le A \int |\nabla f|^2\dd\mu + B \int f^2\dd\mu$ upgrades to the tight log-Sobolev inequality $\Ent_\mu(f^2) \le (A + (B + 2) C_{\mathrm{P}}(\mu))\int |\nabla f|^2\dd\mu$, i.e., $C_{\mathrm{LS}}(\mu) \le \frac{A}{2} + \frac{B + 2}{2} C_{\mathrm{P}}(\mu)$, proving~\eqref{eq:rothaus-transfer}. Specializing to $M = \SU(N)$ with $C_{\mathrm{LS}}(\mathrm{Haar}_{\SU(N)}) \le \frac{2}{N}$~\eqref{eq:haar-lsi}, using $|\Tr(g)| \le N$ (so $\osc(V) \le 2N|\beta_F| + N^2|\beta_A|$ and $\max(\Delta_K V - \frac{1}{2}|\nabla_K V|^2) \le \max(\Delta_K V) \le (N^2 - 1)|\beta_F| + 2N(N^2 - 1)|\beta_A|$ by~\eqref{eq:all-n-lap}), yields~\eqref{eq:sun-rothaus}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal-tools}(ii)]
+Write $\Phi := \frac{1}{2} V - \psi$, so $W = e^\Phi > 0$, $\nabla W / W = \nabla\Phi$, and $\Delta W / W = \Delta\Phi + |\nabla\Phi|^2$. Therefore
+\begin{align*}
+  \frac{\mathcal{L} W}{W}
+  &\;=\; -\Delta\Phi + \nabla V\cdot\nabla\Phi - |\nabla\Phi|^2 \\
+  &\;=\; -\frac{1}{2}\Delta V + \Delta\psi + \left(\frac{1}{2}\nabla V - \nabla\psi\right)\cdot\left(\frac{1}{2}\nabla V + \nabla\psi\right)
+  \;=\; \frac{1}{4}|\nabla V|^2 - \frac{1}{2}\Delta V + \Delta\psi - |\nabla\psi|^2,
+\end{align*}
+where the inner-product cross term $\langle \nabla V, \nabla\psi \rangle$ cancels identically (\lthm{zero_cross_term_lyapunov_identity}), proving~\eqref{eq:zero-cross-lyap}.
+
+Next, let $f \in C^\infty(M)$, set $c := \frac{1}{\mu_V(U)}\int_U f\dd\mu_V$, and put $g := f - c$. Writing $g = W h$ ($h \in C^\infty(M)$ since $W > 0$ on compact $M$), integration by parts on closed $M$ yields the weighted Picone identity:
+\begin{align*}
+  \int_M |\nabla g|^2\dd\mu_V
+  &\;=\; \int_M \bigl(W^2|\nabla h|^2 + h^2|\nabla W|^2 + W\nabla W \cdot \nabla(h^2)\bigr)\frac{e^{-V}}{Z}\dd\sigma \\
+  &\;=\; \int_M W^2|\nabla h|^2\dd\mu_V + \int_M h^2\bigl(|\nabla W|^2 - \operatorname{div}(W e^{-V}\nabla W)e^V\bigr)\dd\mu_V \\
+  &\;=\; \int_M W^2|\nabla h|^2\dd\mu_V + \int_M g^2\,\frac{\mathcal{L} W}{W}\dd\mu_V
+  \;\ge\; \int_M g^2\,\frac{\mathcal{L} W}{W}\dd\mu_V.
+\end{align*}
+Using $\theta \le \frac{\mathcal{L} W}{W} + b\,\mathbf{1}_U$ and $\int_U g\dd\mu_V|_U = 0$, we obtain
+\begin{align*}
+  \theta\,\Var_{\mu_V}(f)
+  \;\le\; \theta \int_M g^2\dd\mu_V
+  &\;\le\; \int_M g^2\,\frac{\mathcal{L} W}{W}\dd\mu_V + b\,\mu_V(U)\,\Var_{\mu_V|_U}(f) \\
+  &\;\le\; \int_M |\nabla f|^2\dd\mu_V + b\,C_{\mathrm{P}}(\mu_V|_U) \int_U |\nabla f|^2\dd\mu_V \\
+  &\;\le\; \bigl(1 + b\,C_{\mathrm{P}}(\mu_V|_U)\bigr) \int_M |\nabla f|^2\dd\mu_V,
+\end{align*}
+which proves~\eqref{eq:lyap-poincare} (see also~\cite{BakryBartheCattiauxGuillin2008}).
+\end{proof}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:su3-spinodal}: Sharp 8-Dimensional \texorpdfstring{$\SU(3)$}{SU(3)} Cubic Spinodal Separation}
+\label{sec:su3-spinodal}
+
+Throughout Sections~\ref{sec:su3-spinodal} and~\ref{sec:su3-meta}, $N = 3$ and $V := V_{\beta_F, \beta_A}^{(3)}$ on $\SU(3)$. Write $\alpha := \beta_F / \beta_A$ whenever $\beta_A > 0$, $\omega := e^{2\pi i/3} = -\frac{1}{2} + i\frac{\sqrt{3}}{2}$, and define the three smooth global trace-distance class functions on $\SU(3)$:
+\[
+  s_0(g) := 3 - \operatorname{Re}\Tr(g),
+  \qquad
+  s_1(g) := 3 - \operatorname{Re}(\omega^{-1}\Tr g),
+  \qquad
+  s_2(g) := 3 - \operatorname{Re}(\omega\Tr g).
+\]
+By~\eqref{eq:all-n-lap} ($\Delta_K \Tr(g) = -\frac{8}{3}\Tr(g)$), each $s_k$ satisfies the exact Casimir equation $\Delta_K s_k = \frac{8}{3}(3 - s_k)$.
+
+\subsection{Complete \texorpdfstring{$\SU(3)$}{SU(3)} Morse Classification and Exact Chord-Length Potential}
+
+\begin{lemma}[Complete Critical-Point Classification on $\SU(3)$ for $\beta_A > 0$]
+\label{lem:su3-morse}
+Let $\beta_A > 0$ and $\alpha = \beta_F / \beta_A \in \R$.
+\begin{enumerate}
+  \item[(i)] Every critical point of $V_{\beta_F, \beta_A}^{(3)}$ on $\SU(3)$ either satisfies $\Tr(g) = -\frac{\alpha}{2}$ (attainable if and only if $-6 \le \alpha \le 2$, where $V$ attains its global maximum $\frac{\alpha^2}{4}\beta_A$) or is conjugate in $\SU(3)$ to a point on the two-eigenvalue slice $g(\phi) := \operatorname{diag}(e^{i\phi}, e^{i\phi}, e^{-2i\phi})$ ($\phi \in (-\pi, \pi]$, $c := \cos\phi \in [-1, 1]$; since complex conjugation $g \mapsto \bar{g}$ leaves $V$ invariant and sends $\phi \mapsto -\phi$, values of $V$ and its invariants depend only on $c = \cos\phi$, with $\phi \in [0, \pi]$ representing every class up to complex conjugation and $\phi = \pm\frac{2\pi}{3}$ giving $\omega I$ and $\omega^2 I$), where
+  \begin{align}
+    V(g(\phi)) / \beta_A &\;=\; -\alpha(2c^2 + 2c - 1) - (16c^3 - 12c + 5), \label{eq:su3-slice-v}\\
+    \frac{\dd}{\dd c}\bigl(V(g(\phi))/\beta_A\bigr) &\;=\; -2(2c + 1)(\alpha + 12c - 6), \label{eq:su3-slice-dv}\\
+    \Delta_K V(g(\phi)) / \beta_A &\;=\; \frac{8}{3}\bigl(2\alpha c^2 + 2\alpha c - \alpha + 36 c^3 - 27 c + 9\bigr). \label{eq:su3-slice-lap}
+  \end{align}
+  \item[(ii)] The critical conjugacy classes along $g(\phi)$ are completely listed as:
+  \begin{enumerate}
+    \item $c = 1$ ($I$): isotropic Hessian $(\alpha + 6)\beta_A g_K$ (strict local minimum iff $\alpha > -6$; $A_3$ quartic point at $\alpha = -6$; local maximum for $\alpha < -6$).
+    \item $c = -\frac{1}{2}$ ($\omega I$ and $\omega^2 I$): isotropic Hessian $(6 - \frac{\alpha}{2})\beta_A g_K$ (strict local minima iff $\alpha < 12$; $A_2$ cubic inflection points at $\alpha = 12$; local maxima for $\alpha > 12$), with $\Delta_K V(\omega I) = -4(\alpha - 12)\beta_A$.
+    \item $c = -1$ ($\CP^2$ orbit of $\operatorname{diag}(-1, -1, 1)$): torus Hessian eigenvalues $\lambda_\parallel = (\frac{\alpha}{3} - 6)\beta_A$, $\lambda_\perp = (2 - \alpha)\beta_A$, and Casimir Laplacian $\Delta_K V(\CP^2) = -\frac{8}{3}\alpha\beta_A$. (Strictly negative definite in the torus for $2 < \alpha < 18$, index-1 saddle for $\alpha > 18$ and for $\alpha < 2$.)
+    \item $c_\star(\alpha) := \frac{6 - \alpha}{12}$ (existing in $(-1, 1) \setminus \{-\frac{1}{2}\}$ iff $-6 < \alpha < 18$, $\alpha \neq 12$): torus Hessian eigenvalues $\lambda_\parallel = 4(2c_\star + 1)(c_\star^2 - 1)\beta_A$ and $\lambda_\perp = 4(c_\star - 1)^2(2c_\star + 1)\beta_A$ (always opposite signs, hence always an index-1 saddle point in the Weyl alcove), with exact Casimir Laplacian
+    \begin{equation}
+      \label{eq:lap-cstar}
+      \Delta_K V(c_\star) \;=\; -\frac{\alpha(\alpha - 12)(\alpha + 6)}{54}\,\beta_A.
+    \end{equation}
+  \end{enumerate}
+  \item[(iii)] In particular, for every $\alpha \ge 12$, $I$ is the \emph{unique} local minimum of $V_{\beta_F, \beta_A}^{(3)}$ on $\SU(3)$, and for every $\alpha > 12$, $\Delta_K V < 0$ strictly at every non-identity critical point of $V$ on $\SU(3)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:all-n}(i), any critical point outside $\{\Tr(g) = -\frac{\alpha}{2}\}$ has at most two distinct eigenvalues. For $N = 3$, up to permutation of eigenvalues this forces $t_1 \equiv t_2 \pmod{2\pi}$ and $t_3 \equiv -2 t_1 \pmod{2\pi}$, which is the conjugacy class of $g(\phi) = \operatorname{diag}(e^{i\phi}, e^{i\phi}, e^{-2i\phi})$. Since $\operatorname{Re}\Tr(g(\phi)) = 2\cos\phi + \cos(2\phi) = 2c^2 + 2c - 1$ and $|\Tr(g(\phi))|^2 = 5 + 4\cos(3\phi) = 16c^3 - 12c + 5$,~\eqref{eq:su3-slice-v}--\eqref{eq:su3-slice-lap} follow immediately (\lthm{su3_slice_derivative_factorization}). Moreover, $\Tr(g) \in \R$ on $\SU(3)$ spans $[-1, 3]$, so $-\frac{\alpha}{2} \in [-1, 3] \iff -6 \le \alpha \le 2$.
+
+Along $t_1 = t_2 = \phi$, the orthonormal Killing directions in the Cartan subalgebra are $e_\parallel = \frac{1}{\sqrt{6}}(1, 1, -2)$ and $e_\perp = \frac{1}{\sqrt{2}}(1, -1, 0)$. Direct second differentiation of $V(t_1, t_2, -t_1-t_2)$ gives $\lambda_\parallel = \frac{1}{3}(4\alpha c^2 + \alpha c - 2\alpha + 72c^3 - 54c)\beta_A$ and $\lambda_\perp = (\alpha c + 8c^3 - 6c + 4)\beta_A$. Along the saddle curve $\alpha = 6 - 12c$, these simplify identically to $\lambda_\parallel = 4(2c + 1)(c^2 - 1)\beta_A$ (\lthm{su3_hessian_para_at_saddle}) and $\lambda_\perp = 4(c - 1)^2(2c + 1)\beta_A$ (\lthm{su3_hessian_perp_at_saddle}), whose product $16(2c + 1)^2(c - 1)^3(c + 1)\beta_A^2$ is strictly negative for all $c \in (-1, 1) \setminus \{-\frac{1}{2}\}$. Substituting $c_\star = \frac{6 - \alpha}{12}$ into~\eqref{eq:su3-slice-lap} yields~\eqref{eq:lap-cstar} (\lthm{su3_laplacian_at_saddle_identity}). Checking signs at each of the four classes proves~(ii)--(iii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:su3-spinodal}(i)]
+Unimodality for $\beta_F \ge 12\beta_A > 0$ is Lemma~\ref{lem:su3-morse}(iii). For~\eqref{eq:su3-chord}, let $g = \omega\exp(iH)$ with eigenvalues $e^{i(2\pi/3 + x_j)}$ ($x_1 + x_2 + x_3 = 0$). Writing $r := \operatorname{Re}(\omega^{-1}\Tr g) = \sum_{j=1}^3 \cos x_j = 3 - s_1$ and $y := \operatorname{Im}(\omega^{-1}\Tr g) = \sin x_1 + \sin x_2 - \sin(x_1 + x_2)$, the trigonometric sum-to-product identity gives $y = 4\sin\frac{x_1}{2}\sin\frac{x_2}{2}\sin\frac{x_1+x_2}{2}$, while $\operatorname{Re}\Tr(g) = \operatorname{Re}(\omega(r + iy)) = -\frac{1}{2} r - \frac{\sqrt{3}}{2} y$ and $|\Tr(g)|^2 = r^2 + y^2$. Substituting $r = 3 - s_1$ and $V(\omega I) = \frac{3}{2}\beta_F - 9\beta_A$ into $V(g) - V(\omega I)$ yields~\eqref{eq:su3-chord} identically (\lthm{su3_chord_potential_identities}, together with the companion identity $V(e^{iH}) - V(I) = (\beta_F + 6\beta_A) s_0 - \beta_A(s_0^2 + y_0^2)$ around $I$).
+\end{proof}
+
+\subsection{Explicit 8D Hessian Convexity, Global Rational Lyapunov Function, and Two-Sided Cone Bounds}
+
+We next prove two exact analytic lemmas on $\SU(3)$ that turn Theorem~\ref{thm:universal-tools}(ii) into a uniform 8-dimensional spectral gap across the entire cone $\beta_A \ge 1$, $d = \beta_F - 12\beta_A \ge 0$.
+
+\begin{lemma}[8-Dimensional Convexity on $B_K(I, \frac{3}{5})$]
+\label{lem:su3-hess-ball}
+The geodesic ball $U := B_K(I, \frac{3}{5}) \subset \SU(3)$ is strictly geodesically convex, strictly contains the trace-distance sublevel set $\{g \in \SU(3) : s_0(g) \le \frac{1}{8}\}$, and for all $\beta_F \ge 0$, $\beta_A \ge 0$,
+\begin{equation}
+  \label{eq:hess-ball-bound}
+  \Hess_K V_{\beta_F, \beta_A}^{(3)}(g) \;\ge\; \frac{1}{4}\bigl(\beta_F + 6\beta_A\bigr)\,g_K
+  \qquad \forall\,g \in U.
+\end{equation}
+Consequently, by the Bakry--\'Emery criterion on convex domains~\cite{BakryGentilLedoux2014}, $C_{\mathrm{P}}(\mu_{\beta_F, \beta_A}^{(3)}|_U) \le \frac{4}{\beta_F + 6\beta_A}$.
+\end{lemma}
+
+\begin{proof}
+Since $\SU(3)$ has injectivity radius $\operatorname{inj}(\SU(3)) = \sqrt{2}\pi$ (shortest closed geodesic $t \mapsto \operatorname{diag}(e^{it}, e^{-it}, 1)$ of Killing length $2\sqrt{2}\pi$) and sectional curvature $K \le \frac{1}{2}$ under $g_K$, every geodesic ball of radius $< \min\bigl(\frac{1}{2}\operatorname{inj}(\SU(3)),\, \frac{\pi}{2\sqrt{1/2}}\bigr) = \frac{\pi}{\sqrt{2}} > 2.2$ is strictly geodesically convex; in particular $U = B_K(I, \frac{3}{5})$ is strictly geodesically convex. If $s_0(g) = 2\sum_{j=1}^3 \sin^2(t_j/2) \le \frac{1}{8}$, then $|\sin(t_j/2)| \le \frac{1}{4}$, so $|t_j| \le 2\arcsin(\frac{1}{4}) < 0.51 < 1$, whence $\sin(t_j/2) \ge \frac{19}{20}\frac{|t_j|}{2}$ and $\sum_{j=1}^3 t_j^2 \le \frac{400}{361}\cdot 2 s_0(g) \le \frac{100}{361} < \frac{9}{25} = (\frac{3}{5})^2$, proving $\{s_0 \le \frac{1}{8}\} \subset U$.
+
+By conjugation invariance of $V$ and $g_K$, fix a diagonal $g = \operatorname{diag}(e^{it_1}, e^{it_2}, e^{it_3}) \in U$ ($\sum t_j^2 \le \frac{9}{25}$, hence $|t_j| \le \frac{3}{5}$). Choosing the orthonormal $\su(3)$ basis consisting of the three root pairs $\frac{1}{\sqrt{2}}(E_{jk} - E_{kj})$, $\frac{i}{\sqrt{2}}(E_{jk} + E_{kj})$ ($1 \le j < k \le 3$) and two orthonormal Cartan generators, direct second differentiation of $g e^{s T}$ shows that $\Hess_K V(g)$ is block-diagonal across the three $2 \times 2$ root blocks and the $2 \times 2$ Cartan block:
+\begin{itemize}
+  \item Each root block $(j, k)$ is scalar with eigenvalue
+  \[
+    \lambda_{jk}(g) \;=\; \frac{\beta_F}{2}(\cos t_j + \cos t_k) + \beta_A\Bigl(\operatorname{Re}\Tr(g)(\cos t_j + \cos t_k) + \operatorname{Im}\Tr(g)(\sin t_j + \sin t_k)\Bigr).
+  \]
+  On $U$, we have $\cos t_j \ge 1 - \frac{t_j^2}{2} \ge \frac{41}{50}$, $|\sin t_j| \le \frac{3}{5}$, $\operatorname{Re}\Tr(g) \ge \frac{123}{50}$, and $|\operatorname{Im}\Tr(g)| \le \sum |t_j| \le \sqrt{3}(\sum t_j^2)^{1/2} \le \frac{3\sqrt{3}}{5} < \frac{11}{10}$. Hence $\lambda_{jk}(g) \ge \frac{41}{50}\beta_F + (\frac{123}{50}\cdot\frac{41}{25} - \frac{11}{10}\cdot\frac{6}{5})\beta_A > \frac{41}{50}\beta_F + \frac{5}{2}\beta_A \ge \frac{1}{4}(\beta_F + 6\beta_A)$.
+  \item On the Cartan block, for any unit vector $x = (x_1, x_2, x_3)$ ($\sum x_j = 0$, $\sum x_j^2 = 1$),
+  \begin{align*}
+    \langle x, \Hess_K V(g)\,x \rangle
+    &\;=\; \beta_F \sum x_j^2 \cos t_j + 2\beta_A\Bigl(\operatorname{Re}\Tr\sum x_j^2\cos t_j + \operatorname{Im}\Tr\sum x_j^2\sin t_j\Bigr) \\
+    &\qquad - 2\beta_A\Bigl(\bigl(\sum x_j\sin t_j\bigr)^2 + \bigl(\sum x_j(\cos t_j - 1)\bigr)^2\Bigr).
+  \end{align*}
+  By Cauchy--Schwarz, $(\sum x_j\sin t_j)^2 \le \sum t_j^2 \le \frac{9}{25}$ and $(\sum x_j(\cos t_j - 1))^2 \le \frac{1}{4}\sum t_j^4 \le \frac{81}{2500}$. Hence the Cartan quadratic form is at least $\frac{41}{50}\beta_F + 2\beta_A(\frac{123\cdot 41}{2500} - \frac{33}{50} - \frac{9}{25} - \frac{81}{2500}) > \frac{41}{50}\beta_F + \frac{3}{2}\beta_A \ge \frac{1}{4}(\beta_F + 6\beta_A)$.
+\end{itemize}
+All five cleared-denominator rational inequalities above ($100\cdot 25 < 9\cdot 361$, $27\cdot 4 < 11^2$, $123\cdot 41 - 11\cdot 6\cdot 25 \ge 5\cdot 625$, $2(123\cdot 41 - 33\cdot 50 - 9\cdot 100 - 81) \ge 3\cdot 1250$, and $41\cdot 4 \ge 50$) are machine-checked directly in \lthm{su3_hessian_ball_3_5_exact}. Since $\Ric_{\SU(3)} = \frac{3}{2} g_K > 0$, Bakry--\'Emery on the convex ball $U$ yields $C_{\mathrm{P}}(\mu|_U) \le \frac{4}{\beta_F + 6\beta_A}$.
+\end{proof}
+
+\begin{lemma}[Isotropic Cubic Gradient and Pointwise Rational Bump Drift near $\omega I, \omega^2 I$]
+\label{lem:su3-cubic-grad}
+\leavevmode
+\begin{enumerate}
+  \item[(i)] For every traceless Hermitian $3 \times 3$ matrix $H$ (eigenvalues $x_1 + x_2 + x_3 = 0$), $\Tr(H^4) = \frac{1}{2}(\Tr H^2)^2$ (\lthm{su3_cayley_hamilton_quartic_identity}) and the Killing gradient of $\Tr(H^3)$ on $\su(3)$ is perfectly isotropic:
+  \begin{equation}
+    \label{eq:su3-iso-grad}
+    \bigl|\nabla_K(\Tr H^3)\bigr|_K^2 \;=\; \frac{3}{2}\bigl(\Tr H^2\bigr)^2.
+  \end{equation}
+  \item[(ii)] For $k \in \{1, 2\}$, $|\nabla_K s_k(g)|_K^2 \le 2 s_k(g)$ everywhere on $\SU(3)$. Setting $\psi_k(g) := \varepsilon_0 \frac{M s_k(g)}{1 + M s_k(g)}$ with $M > 0$ and $0 < \varepsilon_0 \le \frac{3}{10}$, we have pointwise on $\{s_k(g) \le \frac{1}{8}\}$ (writing $u := M s_k(g) \ge 0$):
+  \begin{equation}
+    \label{eq:bump-drift-pos}
+    \Delta_K \psi_k(g) - |\nabla_K \psi_k(g)|_K^2
+    \;\ge\; \frac{7\,\varepsilon_0 M}{(1 + u)^4} \;>\; 0.
+  \end{equation}
+  \item[(iii)] On $\{s_1(g) \le \frac{1}{8}\}$ (and identically on $\{s_2(g) \le \frac{1}{8}\}$), for all $\beta_A > 0$ and $d = \beta_F - 12\beta_A \ge 0$,
+  \begin{equation}
+    \label{eq:lap-near-omega}
+    -\frac{1}{2}\Delta_K V_{\beta_F, \beta_A}^{(3)}(g) \;\ge\; 8\beta_A\,s_1(g) + \frac{3}{2}\,d.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), the traceless projection of $\nabla(\Tr H^3) = 3 H^2$ onto $\su(3)$ has diagonal entries $g_j = 3 x_j^2 - s_2$ ($s_2 = \sum x_j^2$), so $|\nabla_K(\Tr H^3)|_K^2 = \sum_{j=1}^3 g_j^2 = 9\sum x_j^4 - 3 s_2^2 = \frac{3}{2} s_2^2$ by~\lthm{su3_isotropic_cubic_gradient_identity}.
+
+For~(ii), at $g = \omega e^{iH}$ (eigenvalues $e^{i(2\pi/3 + x_j)}$), $\partial_{x_j} s_1 = \sin x_j$, so projecting onto $\sum x_j = 0$ yields
+\[
+  |\nabla_K s_1|_K^2
+  \;=\; \sum_{j=1}^3 \bigl(\sin x_j - \tfrac{1}{3}\sum_m \sin x_m\bigr)^2
+  \;\le\; \sum_{j=1}^3 \sin^2 x_j
+  \;=\; 4\sum_{j=1}^3 \sin^2\!\frac{x_j}{2}\cos^2\!\frac{x_j}{2}
+  \;\le\; 2 s_1.
+\]
+For $f(s) := \varepsilon_0 \frac{Ms}{1 + Ms}$, $f'(s) = \frac{\varepsilon_0 M}{(1 + Ms)^2}$ and $f''(s) = -\frac{2\varepsilon_0 M^2}{(1 + Ms)^3}$. On $\{s_1 \le \frac{1}{8}\}$, $\Delta_K s_1 = \frac{8}{3}(3 - s_1) \ge \frac{23}{3} > 7$ and $|\nabla_K s_1|_K^2 \le 2 s_1 \le 3 s_1$. Setting $u := M s_1 \ge 0$,
+\begin{align*}
+  \Delta_K \psi_1 - |\nabla_K \psi_1|_K^2
+  &\;=\; f'(s_1)\Delta_K s_1 + \bigl(f''(s_1) - f'(s_1)^2\bigr)|\nabla_K s_1|_K^2 \\
+  &\;\ge\; \frac{\varepsilon_0 M}{(1 + u)^4}\Bigl(7(1 + u)^2 - 6u(1 + u) - 3\varepsilon_0 u\Bigr).
+\end{align*}
+Multiplying the bracket by $10$ and setting $e := 10\varepsilon_0 \in (0, 3]$, the universal polynomial identity $10(7(1 + u)^2 - 6u(1 + u)) - 3eu = 70 + 71u + 10u^2 + 3(3 - e)u$ (\lthm{lyapunov_bump_numerator_identity}, holding identically over $\R$) implies directly that the bracket is $\ge 7$ for every real $u \ge 0$ and $\varepsilon_0 \in (0, \frac{3}{10}]$, proving~\eqref{eq:bump-drift-pos}.
+
+For~(iii), substituting $\operatorname{Re}\Tr(g) = -\frac{1}{2}(3 - s_1) - \frac{\sqrt{3}}{2} y$ and $|\Tr(g)|^2 - 1 = 8 - 6 s_1 + s_1^2 + y^2$ into~\eqref{eq:all-n-lap} gives
+\[
+  -\frac{1}{2}\Delta_K V(g)
+  \;=\; \beta_A\bigl(10 s_1 + 8\sqrt{3}\,y - 3 s_1^2 - 3 y^2\bigr)
+    + d\left(2 - \frac{2}{3} s_1 + \frac{2\sqrt{3}}{3}\,y\right).
+\]
+By AM--GM on $a_j := \sin^2(x_j/2)$ ($\sum a_j = s_1/2$), $y^2 = 16 a_1 a_2 a_3 \le 16(s_1/6)^3 = \frac{2}{27} s_1^3$, so $|y| \le \sqrt{\frac{2}{27}} s_1^{3/2}$. On $s_1 \le \frac{1}{8}$, $8\sqrt{3}|y| \le \frac{8\sqrt{2}}{3} s_1^{3/2} \le \frac{4}{3} s_1$, $3 s_1^2 \le \frac{3}{8} s_1$, $3 y^2 \le \frac{1}{288} s_1$, so the $\beta_A$-coefficient is $\ge (10 - \frac{4}{3} - \frac{3}{8} - \frac{1}{288}) s_1 > 8 s_1$, while the $d$-coefficient is $\ge 2 - \frac{1}{12} - \frac{1}{36} > \frac{3}{2}$, proving~\eqref{eq:lap-near-omega}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:su3-spinodal}(ii)]
+Fix $\beta_A \ge 1$ and $d = \beta_F - 12\beta_A \ge 0$.
+
+\medskip
+\noindent\textbf{Step 1: Global 8D Lyapunov upper bound on $C_{\mathrm{P}}$ and Rothaus upper bound on $C_{\mathrm{LS}}$.}
+Set $V_{\mathrm{spin}} := -12\operatorname{Re}\Tr - |\Tr|^2$, $V_F := -\operatorname{Re}\Tr$, and $V_\tau := (1 - \tau) V_{\mathrm{spin}} + \tau V_F$ for $\tau \in [0, 1]$, so $V = (\beta_A + d) V_\tau$ with $\tau := \frac{d}{\beta_A + d} \in [0, 1]$. We fix all universal constants in strict acyclic dependency order as follows:
+
+First, by Lemma~\ref{lem:su3-cubic-grad}(i) and the Taylor expansion~\eqref{eq:all-n-taylor} around $\omega I$, there exist universal constants $\delta_1 \in (0, \frac{1}{8}]$ and $c_g > 0$ such that $|\nabla_K V_{\mathrm{spin}}(g)|_K^2 \ge c_g s_1(g)^2$ on $\{s_1(g) \le \delta_1\}$ (and identically on $\{s_2(g) \le \delta_1\}$). Moreover, $|\nabla_K V_F(g)|_K^2 \le 2 s_1(g)$ on $\{s_1 \le \delta_1\}$ (since $\nabla_K(-\operatorname{Re}\Tr)$ around $\omega I$ has components $-\frac{1}{2}\sin x_j + \frac{\sqrt{3}}{2}(\cos x_j - \bar{c})$, whose traceless squared norm is $\le \frac{1}{2}\sum\sin^2 x_j + \frac{3}{2}\sum(\cos x_j - 1)^2 \le s_1 + \frac{3}{2} s_1^2 \le 2 s_1$). Hence on $\{s_1 \le \delta_1\}$, by $|u + v|^2 \ge \frac{1}{2}|u|^2 - |v|^2$,
+\begin{equation}
+  \label{eq:grad-near-omega}
+  |\nabla_K V(g)|_K^2 \;\ge\; \frac{c_g}{2}\,\beta_A^2 s_1(g)^2 - 2 d^2 s_1(g).
+\end{equation}
+
+Second, define the compact complement
+\[
+  K_{\delta_1} \;:=\; \left\{g \in \SU(3) : s_0(g) \ge \tfrac{1}{8},\;\; s_1(g) \ge \delta_1,\;\; s_2(g) \ge \delta_1\right\}
+\]
+(writing $K := K_{1/8}$ for $\delta_1 = \frac{1}{8}$). At every $(g, \tau) \in K_{\delta_1} \times [0, 1]$, either $|\nabla_K V_\tau(g)|_K^2 > 0$ or $-\frac{1}{2}\Delta_K V_\tau(g) > 0$:
+\begin{itemize}
+  \item For $\tau \in [0, 1)$ (corresponding to $\alpha = 12 + \frac{\tau}{1 - \tau} \ge 12$), Lemma~\ref{lem:su3-morse} shows that the only critical points of $V_\tau$ in $K_{\delta_1}$ are $\CP^2$ (where $-\frac{1}{2}\Delta_K V_\tau = 16(1-\tau) + \frac{4}{3}\tau \ge \frac{4}{3} > 0$) and $c_\star(\alpha)$ when $12 < \alpha < 18$ (where $s_1(c_\star) \ge \delta_1$ forces $\tau > 0$ bounded away from $0$, so $-\frac{1}{2}\Delta_K V_\tau(c_\star) > 0$ by~\eqref{eq:lap-cstar}).
+  \item For $\tau = 1$ ($V_1 = V_F = -\operatorname{Re}\Tr$), stationarity $\sin\theta_j = \mu$ on $\sum \theta_j \equiv 0 \pmod{2\pi}$ admits only $I, \omega I, \omega^2 I$ (excluded from $K_{\delta_1}$) and $\CP^2$, where $-\frac{1}{2}\Delta_K V_F(\CP^2) = \frac{4}{3} > 0$.
+\end{itemize}
+By compactness of $K_{\delta_1} \times [0, 1]$, there exist universal constants $c_\star, \eta_\star > 0$ such that at every $(g, \tau) \in K_{\delta_1} \times [0, 1]$, either $|\nabla_K V_\tau(g)|_K^2 \ge c_\star$ or $-\frac{1}{2}\Delta_K V_\tau(g) \ge \eta_\star$. (Independently, our 55-digit 3D interval branch-and-bound in \lthm{scripts/verify_zero_float.py} certifies the explicit values $c_\star = \frac{1}{100}$ and $\eta_\star = \frac{1}{40}$ on $K \times [0, 1]$ across $149{,}542$ boxes with $0$ uncertified boxes.) Setting $C_{\max} := \max_{K_{\delta_1} \times [0, 1]} |\Delta_K V_\tau| < \infty$, $c_K := \min(\eta_\star,\, \frac{c_\star}{8}) > 0$, and $B_1 := \max(100,\, \frac{4 C_{\max}}{c_\star})$, we have for all $\beta_A + d \ge B_1$:
+\begin{equation}
+  \label{eq:drift-on-K}
+  \frac{1}{4}|\nabla_K V(g)|_K^2 - \frac{1}{2}\Delta_K V(g)
+  \;\ge\; c_K(\beta_A + d)
+  \qquad \forall\,g \in K_{\delta_1}.
+\end{equation}
+
+Third, fix the explicit universal parameters $c_M := \min(\frac{1}{4},\, 2 c_g) > 0$ and $\varepsilon_0 := \frac{1}{10}$, set $M := c_M \beta_A^{2/3}$, and define the global smooth cutoff-free rational Lyapunov function $W := \exp(\frac{1}{2} V - \psi)$ with
+\[
+  \psi(g) \;:=\; \psi_1(g) + \psi_2(g),
+  \qquad
+  \psi_k(g) \;:=\; \varepsilon_0\,\frac{M s_k(g)}{1 + M s_k(g)} \quad (k \in \{1, 2\}).
+\]
+We bound the off-site derivatives of $\psi_k$ \emph{uniformly for every $M > 0$}. Writing $f(s) := \varepsilon_0\frac{Ms}{1+Ms}$, we have $|\Delta_K s_k| = \frac{8}{3}|3 - s_k| \le 8$ and $|\nabla_K s_k|_K^2 \le 2 s_k$ everywhere on $\SU(3)$ (Lemma~\ref{lem:su3-cubic-grad}(ii)). Whenever $s_k(g) \ge \delta > 0$, the elementary bounds $\frac{u}{(1+u)^2} \le \frac{1}{4}$, $\frac{u^2}{(1+u)^3} \le \frac{4}{27}$, and $\frac{u^2}{(1+u)^4} \le \frac{1}{16}$ ($u = M s_k \ge 0$) yield, for every $M > 0$:
+\begin{equation}
+  \label{eq:psi-offsite}
+  \bigl|\Delta_K \psi_k(g)\bigr| + \bigl|\nabla_K \psi_k(g)\bigr|_K^2
+  \;\le\; \frac{8}{4\delta}\,\varepsilon_0 + \frac{16}{27\delta}\,\varepsilon_0 + \frac{1}{8\delta}\,\varepsilon_0^2
+  \;\le\; \frac{3\varepsilon_0}{\delta}
+  \qquad (\forall\,g \in \{s_k \ge \delta\}).
+\end{equation}
+In particular, on $K_{\delta_1}$ (where $s_1, s_2 \ge \delta_1$), $|\Delta_K\psi| + |\nabla_K\psi|_K^2 \le |\Delta_K\psi_1| + |\Delta_K\psi_2| + 2(|\nabla_K\psi_1|_K^2 + |\nabla_K\psi_2|_K^2) \le \frac{7\varepsilon_0}{\delta_1}$ for all $M > 0$ (using $2|\nabla_K\psi_1||\nabla_K\psi_2| \le |\nabla_K\psi_1|_K^2 + |\nabla_K\psi_2|_K^2$ and $\varepsilon_0 = \frac{1}{10}$). On $\{s_1 \le \delta_1 \le \frac{1}{8}\}$, since $s_k(g) = \frac{1}{2}\|g - \omega^k I\|_{\mathrm{HS}}^2$, the Hilbert--Schmidt triangle inequality gives $\|g - \omega^2 I\|_{\mathrm{HS}} \ge \|\omega I - \omega^2 I\|_{\mathrm{HS}} - \|g - \omega I\|_{\mathrm{HS}} = 3 - \sqrt{2 s_1} \ge \frac{5}{2}$, hence $s_2(g) \ge \frac{25}{8} > 3$. Writing $u := M s_1 \ge 0$ and $v := M s_2 \ge 3M$, we have $|\nabla_K \psi_1|_K \le \varepsilon_0\sqrt{2M}\,\frac{\sqrt{u}}{(1+u)^2} \le \frac{3\sqrt{6}}{16}\varepsilon_0\sqrt{M} < \frac{1}{2}\varepsilon_0\sqrt{M}$ and $|\nabla_K \psi_2|_K \le \varepsilon_0\sqrt{2M}\,\frac{\sqrt{v}}{(1+v)^2} \le \varepsilon_0\sqrt{2}\min\bigl(\frac{1}{3\sqrt{3}\,M},\, \frac{\sqrt{M}}{2}\bigr)$, whence
+\[
+  2\bigl|\langle \nabla_K\psi_1, \nabla_K\psi_2\rangle_K\bigr|
+  \;\le\; \varepsilon_0^2\sqrt{2}\,\min\!\left(\frac{1}{3\sqrt{3}\,\sqrt{M}},\; \frac{M}{2}\right)
+  \;\le\; \frac{\sqrt{2}}{3}\,\varepsilon_0^2
+  \;<\; \frac{1}{2}\,\varepsilon_0^2
+  \qquad (\forall\,M > 0).
+\]
+Combining with~\eqref{eq:psi-offsite} at $\delta = 3$, the entire off-site and cross-term error on $\{s_1 \le \delta_1\}$ satisfies the $M$-independent bound
+\begin{align}
+  \label{eq:psi-rem-unif}
+  E_{\mathrm{rem}}(g)
+  &\;:=\; \bigl|\Delta_K\psi_2(g)\bigr| + \bigl|\nabla_K\psi_2(g)\bigr|_K^2 + 2\bigl|\langle \nabla_K\psi_1(g), \nabla_K\psi_2(g)\rangle_K\bigr| \nonumber\\
+  &\;\le\; \left(\frac{2}{3} + \frac{16}{81}\right)\varepsilon_0 + \left(\frac{1}{24} + \frac{1}{2}\right)\varepsilon_0^2
+  \;<\; \varepsilon_0
+\end{align}
+for \emph{every} $M > 0$ (with zero dependence on $c_M$ or $\beta_A$).
+
+Fourth, set the positive drift constant and the final compact-base threshold (depending only on the already-fixed universal constants $\delta_1, c_g, c_K, B_1, c_M, \varepsilon_0$):
+\[
+  c_0 \;:=\; \min\!\left(\frac{c_K}{2},\;\; \frac{3}{10},\;\; \frac{7}{20}\varepsilon_0 c_M,\;\; \frac{c_g}{20 c_M^2}\right) \;>\; 0,
+  \qquad
+  B_0 \;:=\; \max\!\left(B_1,\;\; \frac{14\varepsilon_0}{c_K \delta_1},\;\; 2\left(\frac{2\varepsilon_0}{c_0}\right)^{3/2}\right).
+\]
+On the bounded base $\{\beta_A \ge 1,\; d \ge 0,\; \beta_A + d < B_0\}$, $\osc(V) \le C B_0$, so Holley--Stroock perturbation~\cite{HolleyStroock1987} relative to $\mathrm{Haar}_{\SU(3)}$ gives $C_{\mathrm{P}}, C_{\mathrm{LS}} \asymp 1$, matching~\eqref{eq:su3-cone}. Assume henceforth that $\beta_A + d \ge B_0$ (with $\beta_A \ge 1, d \ge 0$). Note that either $\beta_A \ge \frac{B_0}{2}$ or $d \ge \frac{B_0}{2} \ge (\frac{B_0}{2})^{2/3}$, so in every case $\beta_A^{2/3} + d \ge (\frac{B_0}{2})^{2/3} \ge \frac{2\varepsilon_0}{c_0}$.
+
+By Theorem~\ref{thm:universal-tools}(ii), $\frac{\mathcal{L} W}{W} = \frac{1}{4}|\nabla_K V|_K^2 - \frac{1}{2}\Delta_K V + \Delta_K\psi - |\nabla_K\psi|_K^2$. We verify $\frac{\mathcal{L} W}{W} \ge \theta := \frac{c_0}{2}(\beta_A^{2/3} + d)$ everywhere on $\SU(3) \setminus U$ (where $U = B_K(I, \frac{3}{5}) \supset \{s_0 \le \frac{1}{8}\}$ by Lemma~\ref{lem:su3-hess-ball}):
+\begin{itemize}
+  \item \emph{On $K_{\delta_1}$:} By~\eqref{eq:drift-on-K},~\eqref{eq:psi-offsite}, and $\beta_A + d \ge B_0 \ge \frac{14\varepsilon_0}{c_K \delta_1}$, we have $|\Delta_K\psi| + |\nabla_K\psi|_K^2 \le \frac{7\varepsilon_0}{\delta_1} \le \frac{c_K}{2}(\beta_A + d)$, hence $\frac{\mathcal{L} W}{W} \ge \frac{c_K}{2}(\beta_A + d) \ge c_0(\beta_A^{2/3} + d) \ge \theta$.
+  \item \emph{On $\{s_1 \le \delta_1\}$ (and symmetrically $\{s_2 \le \delta_1\}$):} By Lemma~\ref{lem:su3-cubic-grad}(ii)--(iii), $\Delta_K\psi_1 - |\nabla_K\psi_1|_K^2 \ge \frac{7\varepsilon_0 M}{(1 + Ms_1)^4} > 0$ and $-\frac{1}{2}\Delta_K V \ge 8\beta_A s_1 + \frac{3}{2} d$, while~\eqref{eq:psi-rem-unif} bounds the remaining terms by $E_{\mathrm{rem}}(g) < \varepsilon_0 \le \frac{c_0}{2}(\beta_A^{2/3} + d)$. For the nonnegative leading terms, split into two exhaustive cases:
+  \begin{enumerate}
+    \item If $d \ge \frac{1}{4}\beta_A^{2/3}$: then $-\frac{1}{2}\Delta_K V \ge \frac{3}{2} d \ge \frac{3}{10}(\beta_A^{2/3} + d) \ge c_0(\beta_A^{2/3} + d)$.
+    \item If $0 \le d < \frac{1}{4}\beta_A^{2/3}$ (so $\beta_A^{2/3} + d < \frac{5}{4}\beta_A^{2/3}$):
+    \begin{itemize}
+      \item When $s_1 \le M^{-1}$: $u = M s_1 \le 1$, so $\Delta_K\psi_1 - |\nabla_K\psi_1|_K^2 \ge \frac{7}{16}\varepsilon_0 c_M \beta_A^{2/3} \ge \frac{7}{20}\varepsilon_0 c_M(\beta_A^{2/3} + d) \ge c_0(\beta_A^{2/3} + d)$.
+      \item When $M^{-1} < s_1 \le \delta_1$: $2 d^2 s_1 < \frac{1}{8}\beta_A^{4/3} s_1 \le \frac{c_M}{8}\beta_A^2 s_1^2 \le \frac{c_g}{4}\beta_A^2 s_1^2$, so~\eqref{eq:grad-near-omega} gives $\frac{1}{4}|\nabla_K V|_K^2 \ge \frac{c_g}{16}\beta_A^2 s_1^2 \ge \frac{c_g}{16 c_M^2}\beta_A^{2/3} \ge \frac{c_g}{20 c_M^2}(\beta_A^{2/3} + d) \ge c_0(\beta_A^{2/3} + d)$.
+    \end{itemize}
+  \end{enumerate}
+  Subtracting $E_{\mathrm{rem}}(g) < \frac{c_0}{2}(\beta_A^{2/3} + d)$ gives $\frac{\mathcal{L} W}{W} \ge \frac{c_0}{2}(\beta_A^{2/3} + d) = \theta$ on all of $\{s_1 \le \delta_1\} \cup \{s_2 \le \delta_1\}$.
+\end{itemize}
+Meanwhile, inside $U = B_K(I, \frac{3}{5})$, $\|g - I\|_{\mathrm{HS}} \le \dist_K(g, I) \le \frac{3}{5}$ implies $\|g - \omega^k I\|_{\mathrm{HS}} \ge 3 - \frac{3}{5} = \frac{12}{5}$ and thus $s_1(g), s_2(g) \ge \frac{72}{25} > 2$, so~\eqref{eq:psi-offsite} gives $|\Delta_K\psi| + |\nabla_K\psi|_K^2 \le \frac{7\varepsilon_0}{2} < 1$ on $U$. Together with $\Delta_K V \le 8(\beta_F + 6\beta_A)$, this gives $b := \sup_U (\theta - \mathcal{L} W / W) \le C_3(\beta_F + 6\beta_A)$. Combining Lemma~\ref{lem:su3-hess-ball} ($C_{\mathrm{P}}(\mu|_U) \le \frac{4}{\beta_F + 6\beta_A}$) with Theorem~\ref{thm:universal-tools}(ii) yields the exact factor cancellation $b\,C_{\mathrm{P}}(\mu|_U) \le 4 C_3 = O(1)$ and hence
+\[
+  C_{\mathrm{P}}(\mu_{\beta_F, \beta_A}^{(3)}) \;\le\; \frac{1 + 4 C_3}{\frac{c_0}{2}(\beta_A^{2/3} + d)} \;=\; \frac{C_1}{\beta_A^{2/3} + d}.
+\]
+Substituting this upper bound into Theorem~\ref{thm:universal-tools}(i)~\eqref{eq:sun-rothaus} (since $\beta_F \ge 12\beta_A \ge 12$ implies $\frac{\beta_F}{\beta_A^{2/3} + d} \ge 1$) immediately proves the matching log-Sobolev upper bound:
+\[
+  C_{\mathrm{LS}}(\mu_{\beta_F, \beta_A}^{(3)}) \;\le\; \frac{2}{3} + C'\beta_F\,\frac{C_1}{\beta_A^{2/3} + d} \;\le\; \frac{C_2\,\beta_F}{\beta_A^{2/3} + d}.
+\]
+
+\medskip
+\noindent\textbf{Step 2: Matching elementary radial bump lower bounds across $\beta_A \ge 1$, $d \ge 0$.}
+Define the class-function trace-distance bump around $\omega I$:
+\[
+  f_\rho(g) \;:=\; \mathrm{clip}\!\left(\frac{2\rho - s_1(g)}{\rho},\; 0,\; 1\right),
+  \qquad
+  \rho \;:=\; c_\rho \min\bigl(\beta_A^{-2/3},\; d^{-1}\bigr) \;\asymp\; (\beta_A^{2/3} + d)^{-1},
+\]
+with $c_\rho \in (0, \frac{1}{8}]$ universal. By~\eqref{eq:su3-chord} and $|y| \le \sqrt{\frac{2}{27}} s_1^{3/2}$, on $\{s_1(g) \le 2\rho\}$ we have
+\[
+  \bigl|V(g) - V(\omega I)\bigr|
+  \;\le\; \frac{d}{2}(2\rho) + \frac{\sqrt{3}}{2}(12\beta_A + d)\sqrt{\frac{2}{27}}(2\rho)^{3/2} + \beta_A\bigl(4\rho^2 + \tfrac{16}{27}\rho^3\bigr) \;\le\; 1
+\]
+for $c_\rho$ small enough (e.g., on the spinodal $d = 0$, choosing $\rho = \frac{1}{4}\beta_A^{-2/3}$ keeps $|V - V(\omega I)| \le \frac{3}{2}$ for all $\beta_A \ge 1$). Since $|\nabla_K s_1|_K^2 \le 2 s_1 \le 4\rho$ on the ramp $\{\rho < s_1 < 2\rho\}$, $|\nabla_K f_\rho|_K^2 \le 4\rho^{-1}$, while in 8-dimensional normal coordinates around $\omega I$ ($s_1 \asymp \|H\|_K^2$), $\mathrm{Haar}(\{s_1 \le \rho\}) \asymp \rho^4$ and $\mathrm{Haar}(\{\rho < s_1 < 2\rho\}) \asymp \rho^4$. Hence $\mathcal{E}(f_\rho) \le C Z_3^{-1} e^{-V(\omega I)} \rho^3$ and $\E[f_\rho^2] \ge c Z_3^{-1} e^{-V(\omega I)} \rho^4$, while $V(\omega I) - V(I) = \frac{9}{2}\beta_F$ and $Z_{\mathrm{main}} \asymp \beta_F^{-4}$ yield $\mu(\mathrm{supp}(f_\rho)) \le C' \beta_F^4 \rho^4 e^{-\frac{9}{2}\beta_F} \ll \frac{1}{2}$ for $\beta_F$ sufficiently large. By Cauchy--Schwarz, $\Var(f_\rho) \ge \frac{1}{2}\E[f_\rho^2]$, giving
+\[
+  C_{\mathrm{P}}(\mu_{\beta_F, \beta_A}^{(3)}) \;\ge\; C_{\mathrm{P}}^{\mathrm{class}}(\mu_{\beta_F, \beta_A}^{(3)}) \;\ge\; c_1'\,\rho \;\asymp\; \frac{1}{\beta_A^{2/3} + d},
+\]
+and $\log(1/\E[f_\rho^2]) \ge \frac{9}{2}\beta_F - O(\log(2 + \beta_F))$ gives
+\[
+  C_{\mathrm{LS}}(\mu_{\beta_F, \beta_A}^{(3)}) \;\ge\; C_{\mathrm{LS}}^{\mathrm{class}}(\mu_{\beta_F, \beta_A}^{(3)}) \;\ge\; \frac{\Ent(f_\rho^2)}{2\mathcal{E}(f_\rho)} \;\ge\; c_2'\,\beta_F\,\rho \;\asymp\; \frac{\beta_F}{\beta_A^{2/3} + d},
+\]
+with compact low-$\beta_F$ couplings covered by Holley--Stroock. The spinodal ($d = 0$) and super-spinodal ray ($\beta_F = \alpha\beta_A$, $\alpha > 12$) corollaries follow directly from~\eqref{eq:su3-cone} and Theorem~\ref{thm:all-n}(iii).
+\end{proof}
+
+Table~\ref{tab:su3-spinodal} records the 55-digit 2D Weyl-alcove certified values of the elementary radial bump $f_\rho$ ($\rho = \frac{1}{4}\beta_A^{-2/3}$, zero external criteria) along the $\SU(3)$ cubic spinodal line $\beta_F = 12\beta_A$ across $\beta_A \in \{10, 40, 160, 640\}$.
+
+\begin{table}[t]
+\centering
+\caption{55-digit directed downward-rounded \texttt{mpmath.iv} 2D Weyl-alcove certification of the elementary class-function bump $f_\rho$ ($\rho = \frac{1}{4}\beta_A^{-2/3}$) on the 8-dimensional $\SU(3)$ cubic spinodal line $\beta_F = 12\beta_A$ (zero external criteria). The final column certifies the single-test-function ratio $\Ent(f_\rho^2)/(2\beta_A\Var(f_\rho))$ for $f_\rho$ (not the ratio of optimal constants $C_{\mathrm{LS}}/C_{\mathrm{P}}$); combining the certified lower bound on $C_{\mathrm{LS}} / \beta_A^{1/3}$ with Theorem~\ref{thm:su3-spinodal}(ii)'s upper bound $C_{\mathrm{P}} \le C_1 \beta_A^{-2/3}$ confirms the asymmetric cubic separation $C_{\mathrm{LS}}/C_{\mathrm{P}} \asymp \beta_A$.}
+\label{tab:su3-spinodal}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\beta_A$ & $\beta_F = 12\beta_A$ & Lower $\beta_A^{2/3} C_{\mathrm{P}}$ & Lower $C_{\mathrm{LS}} / \beta_A^{1/3}$ & Lower $\Ent(f_\rho^2)/(2\beta_A\Var(f_\rho))$ \\
+\midrule
+$10$  & $120$     & $0.000865$ & $0.022214$ & $25.660809$ \\
+$40$  & $480$     & $0.000870$ & $0.023209$ & $26.654136$ \\
+$160$ & $1{,}920$ & $0.000865$ & $0.023298$ & $26.909172$ \\
+$640$ & $7{,}680$ & $0.000897$ & $0.024199$ & $26.976033$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:su3-metastable}: Exact \texorpdfstring{$\SU(3)$}{SU(3)} Arrhenius Depth and \texorpdfstring{$\CP^2$}{CP2} Saddle Switch}
+\label{sec:su3-meta}
+
+\subsection{Exact Minimax Depth on \texorpdfstring{$\SU(3)$}{SU(3)}}
+
+For a smooth potential $V$ on a compact connected Riemannian manifold $M$ with global minimum value $V_{\min}$ attained at $x_{\min} \in M$, recall the saddle elevation $E(x, y) := \inf_{\gamma : x \to y} \max_{t \in [0, 1]} V(\gamma(t))$ (infimum over continuous paths $\gamma : [0, 1] \to M$ joining $x$ to $y$) and the Holley--Kusuoka--Stroock critical depth~\cite{HolleyKusuokaStroock1989}:
+\[
+  m_{\mathrm{HKS}}(V) \;:=\; \sup_{x \in M} \bigl(E(x, x_{\min}) - V(x)\bigr).
+\]
+
+\begin{lemma}[Exact Evaluation of $m_{\mathrm{HKS}}(V_{\beta_F, \beta_A}^{(3)})$ on $\beta_A > 0$, $\beta_F < 12\beta_A$]
+\label{lem:su3-depth}
+For every $\beta_A > 0$ and $\beta_F < 12\beta_A$, $m_{\mathrm{HKS}}(V_{\beta_F, \beta_A}^{(3)})$ equals the piecewise-exact formula $m(V_{\beta_F, \beta_A}^{(3)})$ in~\eqref{eq:su3-arrhenius}.
+\end{lemma}
+
+\begin{proof}
+Because every continuous path in $\SU(3)$ can be projected continuously to its ordered eigenangles in the Weyl alcove (and conversely every path in the Weyl alcove lifts to diagonal matrices in $\SU(3)$), $E(x, y)$ coincides with the minimax elevation in the Weyl alcove. Moreover, by the mountain-pass lemma on the compact manifold $\SU(3)$, $m_{\mathrm{HKS}}(V)$ is attained at a local minimum $x$ of $V$, and its elevation $E(x, x_{\min})$ is attained at an index-1 saddle point (or higher-index critical point if no lower index-1 saddle separates $x$ from $x_{\min}$).
+
+By Lemma~\ref{lem:su3-morse}, for $\alpha = \beta_F / \beta_A < 12$, the only local minima of $V$ are:
+\begin{itemize}
+  \item $I$ ($c = 1$, $V(I) = (-3\alpha - 9)\beta_A$), which is a strict local minimum for $\alpha > -6$ and the unique global minimum for $\alpha > 0$;
+  \item $\omega I$ and $\omega^2 I$ ($c = -\frac{1}{2}$, $V(\omega I) = (\frac{3}{2}\alpha - 9)\beta_A$), which are strict local minima for all $\alpha < 12$ and degenerate global minima for all $\alpha \le 0$.
+\end{itemize}
+And the only index-1 saddle classes for $\alpha < 12$ (by Lemma~\ref{lem:su3-morse}(ii)) are:
+\begin{itemize}
+  \item $c_\star(\alpha) = \frac{6 - \alpha}{12}$ (for $-6 < \alpha < 12$), which connects $I$ to $\omega I$ (and by complex conjugation $g \mapsto \bar{g}$ to $\omega^2 I$) along the two-eigenvalue slice $g(\phi)$ at height
+  \begin{equation}
+    \label{eq:cubic-bar-exact}
+    V(c_\star) - V(\omega I) \;=\; \frac{(12 - \alpha)^3}{216}\,\beta_A \;=\; \frac{(12\beta_A - \beta_F)^3}{216\,\beta_A^2}
+  \end{equation}
+  (\lthm{su3_cubic_arrhenius_barrier_identity});
+  \item $\CP^2$ ($c = -1$, $V(\CP^2) = (\alpha - 1)\beta_A$), which is an index-1 saddle in the torus for $\alpha < 2$ (whereas for $2 < \alpha < 18$, $\CP^2$ is strictly negative definite in the torus and lies strictly above $V(c_\star)$ by~\eqref{eq:saddle-switch-eq}; at $\alpha = 2$, $V(\CP^2) = V(\Tr = -1)$), and lies on the Weyl-alcove edge $\phi_s = \frac{2\pi}{3}(1 + s, 1 - 2s, -2 + s)$ ($s \in [0, 1]$) directly connecting $\omega I$ ($s = 0$) to $\omega^2 I$ ($s = 1$) at height
+  \begin{equation}
+    \label{eq:cp2-bar-exact}
+    V(\CP^2) - V(\omega I) \;=\; \left(8 - \frac{\alpha}{2}\right)\beta_A \;=\; 8\beta_A - \frac{\beta_F}{2}.
+  \end{equation}
+\end{itemize}
+Comparing the two saddle elevations gives the exact algebraic saddle-switch identity (\lthm{su3_saddle_switch_identity}):
+\begin{equation}
+  \label{eq:saddle-switch-eq}
+  V(c_\star) - V(\CP^2) \;=\; -\frac{\alpha(\alpha - 18)^2}{216}\,\beta_A.
+\end{equation}
+We verify both regimes:
+\begin{enumerate}
+  \item \emph{$0 \le \alpha < 12$:} Here $x_{\min} = I$ (at $\alpha = 0$, $I, \omega I, \omega^2 I$ are all global minima). By~\eqref{eq:saddle-switch-eq}, $V(c_\star) \le V(\CP^2)$ (strictly for $\alpha > 0$, equality $8\beta_A$ at $\alpha = 0$). Since the global maximum $\{\Tr = -\alpha/2\}$ (when $\alpha \le 2$) lies strictly above $V(c_\star)$ and there are no other critical points below $V(c_\star)$ separating $\omega I$ from $I$, the exact minimax elevation is $E(\omega I, I) = V(c_\star)$, giving $m_{\mathrm{HKS}}(V) = V(c_\star) - V(\omega I) = \frac{(12\beta_A - \beta_F)^3}{216\beta_A^2}$.
+  \item \emph{$\alpha < 0$:} Here $\omega I$ and $\omega^2 I$ are the two degenerate global minima, so we may take $x_{\min} = \omega^2 I$. Along the edge $\phi_s$ from $\omega I$ to $\omega^2 I$, $\Tr(g(\phi_s))$ traces the deltoid boundary arc of $\Tr(\SU(3)) \subset \C$ connecting $3\omega$ to $3\omega^2$ through $-1$; indeed, since $\phi_{s,1} - \phi_{s,3} = 2\pi$, $g(\phi_s)$ lies on the two-eigenvalue slice $g(\psi)$ with $\psi = \frac{2\pi}{3}(1 + s) \in [\frac{2\pi}{3}, \frac{4\pi}{3}]$ and $c = \cos\psi \in [-1, -\frac{1}{2}]$, where~\eqref{eq:su3-slice-dv} gives $\frac{\dd}{\dd c}(V/\beta_A) = -2(2c + 1)(\alpha + 12c - 6) < 0$ strictly for $\alpha < 0$ and $c \in (-1, -\frac{1}{2})$, so $\CP^2$ ($c = -1$, $s = \frac{1}{2}$) is the unique maximum along $\phi_s$. Meanwhile, by~\eqref{eq:saddle-switch-eq} every path passing near $c_\star$ (for $-6 < \alpha < 0$) or through $I$ (for $\alpha \le -6$, where $V(I) - V(\omega I) = -\frac{9}{2}\alpha\beta_A \ge 27\beta_A > (8 - \frac{\alpha}{2})\beta_A$ since $-4\alpha \ge 24 > 8$) climbs strictly higher than $V(\CP^2)$. Hence $E(\omega I, \omega^2 I) = V(\CP^2)$, giving $E(\omega I, \omega^2 I) - V(\omega I) = 8\beta_A + \frac{|\beta_F|}{2}$. Finally, when $-6 < \alpha < 0$ the identity $I$ is a third local minimum, whose exit depth $E(I, \omega^2 I) - V(I) = V(c_\star) - V(I) = \frac{(48 - \alpha)(\alpha + 6)^2}{216}\beta_A$ is strictly subdominant to $V(\CP^2) - V(\omega I)$ by the exact algebraic identity (\lthm{su3_identity_well_subdominance_identity}):
+  \[
+    216\Bigl(\bigl(V(\CP^2) - V(\omega I)\bigr) - \bigl(V(c_\star) - V(I)\bigr)\Bigr)
+    \;=\; (-\alpha)\bigl((6 + \alpha)(42 - \alpha) + 396\bigr)\,\beta_A \;>\; 0
+  \]
+  for all $-6 \le \alpha < 0$. Therefore $m_{\mathrm{HKS}}(V) = 8\beta_A + \frac{|\beta_F|}{2}$ on the entire second quadrant $\beta_F < 0$, $\beta_A > 0$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Self-Contained Tube Upper Bound and Sublevel-Cutoff Lower Bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:su3-metastable}]
+Fix $(\beta_F, \beta_A)$ with $\beta_A > 0$ and $\beta_F < 12\beta_A$, write $V := V_{\beta_F, \beta_A}^{(3)}$ and $m := m_{\mathrm{HKS}}(V) = m(V_{\beta_F, \beta_A}^{(3)}) > 0$ (by Lemma~\ref{lem:su3-depth}), and rescale $\lambda \ge 1$ so $\dd\mu_\lambda = Z_\lambda^{-1} e^{-\lambda V}\dd\mathrm{Haar}$.
+
+\medskip
+\noindent\textbf{Upper bound ($\limsup_{\lambda \to \infty} \frac{1}{\lambda}\log C_{\mathrm{LS}}(\mu_\lambda) \le m$).}
+Fix $0 < \varepsilon < m/2$ and a global minimum $x_{\min} \in \SU(3)$. By compactness of $\SU(3)$ and continuity of $V$, there exists a finite open cover $\SU(3) = \bigcup_{j=1}^K B_j$ by small geodesic balls $B_j = B_K(x_j, \eta)$ with $x_1 = x_{\min}$ (so $B_0 := B_1 = B_K(x_{\min}, \eta)$ is one of the cover balls) such that:
+\begin{enumerate}
+  \item $\osc_{B_j}(V) \le \varepsilon$ on every $B_j$ ($0 \le j \le K$);
+  \item for each $j \in \{1, \dots, K\}$, there exist a smooth curve $\gamma_j : [0, 1] \to \SU(3)$ with $\gamma_j(0) = x_j$, $\gamma_j(1) = x_{\min}$, and a radius $\delta \in (0, \eta)$ (defining $D := B_K(I, \delta)$, $D_j := x_j D \subset B_j$, and $D_0 := x_{\min} D \subset B_0$) such that
+  \[
+    \max_{(s, h) \in [0, 1] \times D} V\bigl(\gamma_j(s) h\bigr) \;\le\; E(x_j, x_{\min}) + \varepsilon.
+  \]
+\end{enumerate}
+(Such $\gamma_j$ and $\delta = \delta(\varepsilon) > 0$ exist by picking a smooth path $\gamma_j$ achieving $\max_{\gamma_j} V \le E(x_j, x_{\min}) + \frac{\varepsilon}{2}$ and invoking uniform continuity of $V$ on compact $\SU(3)$.)
+
+Let $f \in C^\infty(\SU(3))$ and denote by $\bar{f}_A := \frac{1}{\mu_\lambda(A)}\int_A f\dd\mu_\lambda$ the $\mu_\lambda$-mean on a measurable set $A$, and by $\widetilde{f}_A := \frac{1}{\mathrm{Haar}(A)}\int_A f\dd\mathrm{Haar}$ the Haar mean.
+\begin{itemize}
+  \item On each ball $B_j$ ($0 \le j \le K$), $\osc_{B_j}(V) \le \varepsilon$ and Holley--Stroock relative to $\mathrm{Haar}|_{B_j}$ give $C_{\mathrm{P}}(\mu_\lambda|_{B_j}) \le C(\eta) e^{\lambda\varepsilon}$. Moreover, since $\mathrm{Haar}(D_j) / \mathrm{Haar}(B_j) = \mathrm{Haar}(D) / \mathrm{Haar}(B_K(I, \eta)) =: c(\delta, \eta) > 0$ and $\osc_{B_j}(V) \le \varepsilon$, Jensen's inequality gives $|\bar{f}_{B_j} - \widetilde{f}_{D_j}|^2 \le C'(\delta, \eta) e^{2\lambda\varepsilon} \Var_{\mu_\lambda|_{B_j}}(f)$ (and identically for $|\bar{f}_{B_0} - \widetilde{f}_{D_0}|^2$).
+  \item Along the right-translated curves $s \mapsto \gamma_j(s) h$ ($h \in D$), right-invariance of the Killing metric gives $|\frac{\dd}{\dd s}(\gamma_j(s) h)|_K = |\gamma_j'(s)|_K \le L_j := \sup_s |\gamma_j'(s)|_K$, so the fundamental theorem of calculus and Cauchy--Schwarz yield
+  \begin{align*}
+    \bigl|f(x_{\min} h) - f(x_j h)\bigr|^2
+    &\;\le\; L_j^2 \int_0^1 \bigl|\nabla_K f(\gamma_j(s) h)\bigr|_K^2 \dd s \\
+    &\;\le\; L_j^2\,e^{\lambda(E(x_j, x_{\min}) + \varepsilon)} \int_0^1 \bigl|\nabla_K f(\gamma_j(s) h)\bigr|_K^2 e^{-\lambda V(\gamma_j(s) h)}\dd s.
+  \end{align*}
+  Averaging over $h \in D$ with respect to $\dd\mathrm{Haar}(h)$, applying Fubini's theorem, and using left-invariance of $\mathrm{Haar}$ on $\SU(3)$ (so $\int_D |\nabla_K f(\gamma_j(s) h)|_K^2 e^{-\lambda V(\gamma_j(s) h)}\dd\mathrm{Haar}(h) \le Z_\lambda \int_{\SU(3)} |\nabla_K f|_K^2\dd\mu_\lambda$ for each $s \in [0, 1]$) yields
+  \[
+    \bigl|\widetilde{f}_{D_0} - \widetilde{f}_{D_j}\bigr|^2
+    \;\le\; \frac{L_j^2}{\mathrm{Haar}(D)}\,Z_\lambda\,e^{\lambda(E(x_j, x_{\min}) + \varepsilon)} \int_{\SU(3)} |\nabla_K f|_K^2 \dd\mu_\lambda.
+  \]
+  Meanwhile, $\mu_\lambda(B_j) = Z_\lambda^{-1} \int_{B_j} e^{-\lambda V}\dd\mathrm{Haar} \le Z_\lambda^{-1} e^{-\lambda(V(x_j) - \varepsilon)}$. Multiplying cancels $Z_\lambda$ identically:
+  \begin{align*}
+    \mu_\lambda(B_j)\,\bigl|\widetilde{f}_{D_0} - \widetilde{f}_{D_j}\bigr|^2
+    &\;\le\; \frac{L_j^2}{\mathrm{Haar}(D)}\,e^{\lambda(E(x_j, x_{\min}) - V(x_j) + 2\varepsilon)} \int_{\SU(3)} |\nabla_K f|_K^2 \dd\mu_\lambda \\
+    &\;\le\; \frac{L_j^2}{\mathrm{Haar}(D)}\,e^{\lambda(m + 2\varepsilon)} \int_{\SU(3)} |\nabla_K f|_K^2 \dd\mu_\lambda.
+  \end{align*}
+\end{itemize}
+Combining via $\Var_{\mu_\lambda}(f) \le \int (f - \bar{f}_{B_0})^2 \dd\mu_\lambda \le \sum_{j=1}^K \bigl(2\mu_\lambda(B_j)\Var_{\mu_\lambda|_{B_j}}(f) + 2\mu_\lambda(B_j)|\bar{f}_{B_j} - \bar{f}_{B_0}|^2\bigr)$ (expanding $|\bar{f}_{B_j} - \bar{f}_{B_0}|^2 \le 3(|\bar{f}_{B_j} - \widetilde{f}_{D_j}|^2 + |\widetilde{f}_{D_j} - \widetilde{f}_{D_0}|^2 + |\widetilde{f}_{D_0} - \bar{f}_{B_0}|^2)$ and noting $\mu_\lambda(B_j)/\mu_\lambda(B_0) \le C(\eta) e^{\lambda(V_{\min} - V(x_j) + 2\varepsilon)} \le C(\eta) e^{2\lambda\varepsilon}$, so the $B_0$ variance transfer carries factor $e^{5\lambda\varepsilon} \le e^{\lambda(m + 5\varepsilon)}$) gives
+\[
+  C_{\mathrm{P}}(\mu_\lambda) \;\le\; C''(\varepsilon)\,e^{\lambda(m + 5\varepsilon)}
+  \qquad (\forall\,\lambda \ge 1).
+\]
+Applying Theorem~\ref{thm:universal-tools}(i)~\eqref{eq:sun-rothaus} ($C_{\mathrm{LS}}(\mu_\lambda) \le \frac{2}{3} + C\lambda C_{\mathrm{P}}(\mu_\lambda)$), taking $\frac{1}{\lambda}\log$, letting $\lambda \to +\infty$, and then $\varepsilon \downarrow 0$ proves $\limsup_{\lambda \to \infty} \frac{1}{\lambda}\log C_{\mathrm{LS}}(\mu_\lambda) \le m$.
+
+\medskip
+\noindent\textbf{Lower bound ($\liminf_{\lambda \to \infty} \frac{1}{\lambda}\log C_{\mathrm{P}}(\mu_\lambda) \ge m$).}
+Fix $0 < 2\varepsilon < m$. Let $\mathcal{C}_\varepsilon$ (resp.\ $\mathcal{C}_{2\varepsilon}$) be the connected component containing $\omega I$ of the open sublevel set $\{g \in \SU(3) : V(g) < V(\omega I) + m - \varepsilon\}$ (resp.\ $\{V(g) < V(\omega I) + m - 2\varepsilon\}$). By Lemma~\ref{lem:su3-depth}, $\mathcal{C}_\varepsilon$ is strictly disjoint from $I$ when $\beta_F > 0$, and strictly disjoint from its complex conjugate $\overline{\mathcal{C}_\varepsilon}$ (containing $\omega^2 I$) when $\beta_F \le 0$. Define the globally Lipschitz test function
+\[
+  f_\varepsilon(g) \;:=\; \begin{cases}
+    1 & \text{if } g \in \mathcal{C}_{2\varepsilon}, \\
+    \dfrac{V(\omega I) + m - \varepsilon - V(g)}{\varepsilon} & \text{if } g \in \mathcal{C}_\varepsilon \setminus \mathcal{C}_{2\varepsilon}, \\
+    0 & \text{if } g \notin \mathcal{C}_\varepsilon.
+  \end{cases}
+\]
+Since $\omega I$ is a nondegenerate local minimum ($\Hess_K V(\omega I) > 0$), $\mathcal{C}_{2\varepsilon}$ contains a fixed small ball around $\omega I$, so Laplace's lower bound gives $\E_{\mu_\lambda}[f_\varepsilon^2] \ge c_1 \lambda^{-4} Z_\lambda^{-1} e^{-\lambda V(\omega I)}$. Moreover, for $\beta_F \le 0$, conjugation symmetry $g \mapsto \bar{g}$ maps $\mathcal{C}_\varepsilon$ onto the disjoint set $\overline{\mathcal{C}_\varepsilon}$ of equal $\mu_\lambda$-measure, forcing $\mu_\lambda(\mathrm{supp}(f_\varepsilon)) \le \frac{1}{2}$ for all $\lambda \ge 1$; for $\beta_F > 0$, $V(g) \ge V(\omega I) = V(I) + \frac{9}{2}\beta_F$ on $\mathcal{C}_\varepsilon$, so $\mu_\lambda(\mathrm{supp}(f_\varepsilon)) \to 0$ exponentially as $\lambda \to \infty$. Thus $\Var_{\mu_\lambda}(f_\varepsilon) \ge \frac{1}{2}\E_{\mu_\lambda}[f_\varepsilon^2] \ge \frac{c_1}{2}\lambda^{-4} Z_\lambda^{-1} e^{-\lambda V(\omega I)}$ for all large $\lambda$. Meanwhile, $\nabla_K f_\varepsilon$ is supported solely on $\mathcal{C}_\varepsilon \setminus \mathcal{C}_{2\varepsilon}$, where $V \ge V(\omega I) + m - 2\varepsilon$ and $|\nabla_K f_\varepsilon|_K \le \frac{\|\nabla_K V\|_\infty}{\varepsilon}$, giving
+\[
+  \mathcal{E}_{\mu_\lambda}(f_\varepsilon)
+  \;\le\; \frac{\|\nabla_K V\|_\infty^2}{\varepsilon^2 Z_\lambda}\,e^{-\lambda(V(\omega I) + m - 2\varepsilon)}.
+\]
+Dividing cancels $Z_\lambda$ and $e^{-\lambda V(\omega I)}$ identically:
+\[
+  C_{\mathrm{P}}(\mu_\lambda)
+  \;\ge\; \frac{\Var_{\mu_\lambda}(f_\varepsilon)}{\mathcal{E}_{\mu_\lambda}(f_\varepsilon)}
+  \;\ge\; c_2(\varepsilon)\,\lambda^{-4}\,e^{\lambda(m - 2\varepsilon)}.
+\]
+Taking $\frac{1}{\lambda}\log$, letting $\lambda \to +\infty$, and then $\varepsilon \downarrow 0$ proves $\liminf_{\lambda \to \infty} \frac{1}{\lambda}\log C_{\mathrm{P}}(\mu_\lambda) \ge m$. Combining with $C_{\mathrm{P}} \le C_{\mathrm{LS}}$ and the upper bound establishes~\eqref{eq:su3-exp-rate} and assertions~(i)--(iii).
+\end{proof}
+
+Table~\ref{tab:su3-meta} records the 55-digit certified exact barriers and concrete finite-coupling sublevel-cutoff lower bounds at $\beta_A = 20$ across both the $\CP^2$-saddle broken phase ($\beta_F < 0$), the first-order saddle switch ($\beta_F = 0$), and the cubic center-vortex wedge ($0 < \beta_F < 12\beta_A$).
+
+\begin{table}[t]
+\centering
+\caption{55-digit directed downward-rounded \texttt{mpmath.iv} certification of the exact piecewise barrier $m(V_{\beta_F, 20}^{(3)})$ and concrete finite-coupling sublevel-cutoff lower bounds on $\log C_{\mathrm{P}}$ and $\log C_{\mathrm{LS}}$ at $\beta_A = 20$ across the $\CP^2$-saddle broken phase ($\beta_F < 0$), the first-order saddle switch ($\beta_F = 0$), and the cubic center-vortex wedge ($0 < \beta_F < 240$). (At $\beta_F \in \{120, 180\}$, the conservative global-volume upper bound on the ramp integral yields negative finite-coupling lower bounds on $\log C_{\mathrm{P}}$, whereas Theorem~\ref{thm:su3-metastable} proves exponential growth $\sim \lambda m(V)$ as $\lambda \to +\infty$.)}
+\label{tab:su3-meta}
+\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+$\beta_F$ & Regime & Exact $m(V_{\beta_F, 20}^{(3)})$ & Lower $\log C_{\mathrm{P}}$ & Lower $\log C_{\mathrm{LS}}$ \\
+\midrule
+$-40$ & $\CP^2$-saddle broken phase & $180.000000$ ($180/1$) & $114.463597$ & $114.463597$ \\
+$-20$ & $\CP^2$-saddle broken phase & $170.000000$ ($170/1$) & $106.847230$ & $106.847230$ \\
+$0$   & First-order saddle switch   & $160.000000$ ($160/1$) & $99.271161$  & $99.271161$ \\
+$60$  & Cubic center-vortex wedge   & $67.500000$ ($135/2$)  & $23.612354$  & $28.417857$ \\
+$120$ & Cubic center-vortex wedge   & $20.000000$ ($20/1$)   & $-19.221107$ & $-19.221107$ \\
+$180$ & Cubic center-vortex wedge   & $2.500000$ ($5/2$)     & $-42.779704$ & $-42.779704$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Concluding Remarks}
+
+We have established the higher-rank center-sector degeneracy classification and sharp unimodality threshold for the $\SU(N)$ ($N \ge 2$) Bhanot--Creutz lattice Yang--Mills plaquette measure, and proved sharp two-sided 8-dimensional scaling across the entire super-spinodal, spinodal, and metastable regimes of $\SU(3)$. Locally at any center-spinodal line $\beta_F = -\frac{2N}{\cos(2\pi k/N)}\beta_A$ ($\cos\frac{2\pi k}{N} < 0$), real antipodal sectors ($-I$ for even $N$) exhibit an $A_3$ isotropic quartic degeneracy while complex center sectors ($\sin\frac{2\pi k}{N} \neq 0$) exhibit an $A_2$ cubic degeneracy. Globally, however, a sharp rank transition occurs at $N = 3$: only $\SU(2)$ ($A_3$ quartic, $C_{\mathrm{P}} \asymp \beta_A^{-1/2}$, $C_{\mathrm{LS}} \asymp \beta_A^{+1/2}$~\cite{Eriksson2026SU2}) and $\SU(3)$ ($A_2$ cubic, $C_{\mathrm{P}} \asymp \beta_A^{-2/3} \to 0$ simultaneously with $C_{\mathrm{LS}} \asymp \beta_A^{+1/3} \to +\infty$, proved in both directions in all 8 dimensions here via the Cayley--Hamilton isotropic cubic-gradient identity, a cutoff-free zero-cross-term rational Lyapunov function, and our compact-manifold defective-LSI-to-Rothaus theorem) admit a strictly unimodal spinodal critical line; for every $N \ge 4$, $\cos\frac{2\pi}{N} \ge 0$ preserves $\zeta_1 I, \zeta_{N-1} I$ as strict metastable local minima throughout the first quadrant $\beta_F, \beta_A > 0$, causing exponential growth of $C_{\mathrm{P}}$ and $C_{\mathrm{LS}}$ along every first-quadrant ray. Across the metastable upper half-plane $\beta_A > 0, \beta_F < 12\beta_A$ of $\SU(3)$, the exact Arrhenius depth switches from the cubic law $\frac{(12\beta_A - \beta_F)^3}{216\beta_A^2}$ to the linear $\CP^2$-saddle law $8\beta_A + \frac{|\beta_F|}{2}$ at $\beta_F = 0$, breaking the $\beta_F \mapsto -\beta_F$ parity symmetry of $\SU(2)$. Determining the exact Arrhenius depth $m_{\mathrm{HKS}}$ of the permanent $\zeta_1 I$ metastable wells for $N \ge 4$ and sharp prefactors in the $\SU(3)$ cubic crossover window $\beta_F = 12\beta_A - T\beta_A^{2/3}$ remain compelling open directions.
+
+\begin{thebibliography}{10}
+
+\bibitem{Wilson1974}
+K.~G. Wilson,
+\emph{Confinement of quarks},
+Phys. Rev. D \textbf{10} (1974), 2445--2459.
+
+\bibitem{BhanotCreutz1981}
+G.~Bhanot and M.~Creutz,
+\emph{Variant actions and phase structure in lattice gauge theory},
+Phys. Rev. D \textbf{24} (1981), 3212--3217.
+
+\bibitem{BakryEmery1985}
+D.~Bakry and M.~\'Emery,
+\emph{Diffusions hypercontractives},
+in \emph{S\'eminaire de Probabilit\'es XIX}, Lecture Notes in Math. \textbf{1123}, Springer, Berlin, 1985, pp.~177--206.
+
+\bibitem{Rothaus1985}
+O.~S. Rothaus,
+\emph{Analytic inequalities, isoperimetric inequalities and logarithmic Sobolev inequalities},
+J. Funct. Anal. \textbf{64} (1985), 296--313.
+
+\bibitem{HolleyStroock1987}
+R.~Holley and D.~Stroock,
+\emph{Logarithmic Sobolev inequalities and stochastic Ising models},
+J. Stat. Phys. \textbf{46} (1987), 1159--1194.
+
+\bibitem{Driver1989}
+B.~K. Driver,
+\emph{$\mathrm{YM}_2$: Continuum expectations, lattice convergence, and lassos},
+Commun. Math. Phys. \textbf{123} (1989), 575--616.
+
+\bibitem{HolleyKusuokaStroock1989}
+R.~A. Holley, S.~Kusuoka, and D.~W. Stroock,
+\emph{Asymptotics of the spectral gap with applications to the theory of simulated annealing},
+J. Funct. Anal. \textbf{83} (1989), 333--347.
+
+\bibitem{Levy2003}
+T.~L\'evy,
+\emph{Yang--Mills measure on compact surfaces},
+Mem. Amer. Math. Soc. \textbf{166} (2003), no.~790.
+
+\bibitem{BakryBartheCattiauxGuillin2008}
+D.~Bakry, F.~Barthe, P.~Cattiaux, and A.~Guillin,
+\emph{A simple proof of the Poincar\'e inequality for a large class of probability measures including the log-concave case},
+Electron. Commun. Probab. \textbf{13} (2008), 60--66.
+
+\bibitem{BakryGentilLedoux2014}
+D.~Bakry, I.~Gentil, and M.~Ledoux,
+\emph{Analysis and Geometry of Markov Diffusion Operators},
+Grundlehren der mathematischen Wissenschaften \textbf{348}, Springer, Cham, 2014.
+
+\bibitem{Eriksson2026SU2}
+L.~Eriksson,
+\emph{Four-Phase Dynamical Phase Diagram and Spinodal Spectral-Gap vs.\ Log-Sobolev Separation for the Bhanot--Creutz $\mathrm{SU}(2)$ Lattice Yang--Mills Plaquette Measure},
+AIRR.SCIENCE Record \texttt{ARR-2026-7XTNTC9DJ19SZAFB} (2026), \url{https://airr.science/papers/ARR-2026-7XTNTC9DJ19SZAFB/}.
+
+\end{thebibliography}
+
+\end{document}

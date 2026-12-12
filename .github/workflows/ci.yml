@@ -1,0 +1,39 @@
+name: Verify Certificates and Lean 4.36.0 Core
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build pure-Init Lean 4.36.0 core and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean > audit_axioms_output_ci.txt
+          diff -u audit_axioms_output.txt audit_axioms_output_ci.txt
+
+      - name: Set up Python and install dependencies
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install mpmath and pytest
+        run: pip install --no-cache-dir mpmath pytest
+
+      - name: Run zero-float verifier, verify bit-exact report.json, and run pytest suite
+        run: |
+          python scripts/verify_zero_float.py
+          git diff --exit-code certificates/report.json
+          pytest -v -W error
