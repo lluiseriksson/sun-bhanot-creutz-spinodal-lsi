@@ -29,8 +29,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install mpmath and pytest
-        run: pip install --no-cache-dir mpmath pytest
+      - name: Install pinned mpmath and pytest
+        run: pip install --no-cache-dir mpmath==1.3.0 pytest
 
       - name: Run zero-float verifier, verify bit-exact report.json, and run pytest suite
         run: |
